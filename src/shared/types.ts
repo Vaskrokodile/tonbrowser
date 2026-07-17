@@ -172,5 +172,22 @@ export const IPC = {
   WINDOW_MAXIMIZE: 'window:maximize',
   WINDOW_CLOSE: 'window:close',
   WINDOW_IS_MAXIMIZED: 'window:isMaximized',
-  WINDOW_ON_MAXIMIZE_CHANGE: 'window:onMaximizeChange'
+  WINDOW_ON_MAXIMIZE_CHANGE: 'window:onMaximizeChange',
+
+  // Bonsai local model management
+  BONSAI_STATUS: 'bonsai:status',
+  BONSAI_DOWNLOAD: 'bonsai:download',
+  BONSAI_DOWNLOAD_PROGRESS: 'bonsai:downloadProgress',
+  BONSAI_LOAD: 'bonsai:load',
+  BONSAI_UNLOAD: 'bonsai:unload',
+  BONSAI_ON_STATUS_CHANGE: 'bonsai:onStatusChange'
 } as const
+
+export type BonsaiState = 'not-downloaded' | 'downloading' | 'downloaded' | 'loading' | 'ready' | 'error'
+
+export interface BonsaiStatus {
+  state: BonsaiState
+  progress: number        // 0-1 for download progress
+  error: string | null
+  serverPort: number | null
+}

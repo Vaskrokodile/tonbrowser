@@ -126,12 +126,6 @@ export default function App() {
           style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
         >
           <ThemeToggle />
-          <ActionButton onClick={() => useBrowser.getState().openSettings(true)} title="Settings" ariaLabel="Settings">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <circle cx="8" cy="8" r="2" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </ActionButton>
           {!isMac && <WindowControls />}
         </div>
       </div>
@@ -150,6 +144,19 @@ export default function App() {
       {paletteOpen && <CommandPalette />}
       {settingsOpen && <SettingsModal />}
       {pendingConfirm && <AgentConfirmDialog />}
+
+      {/* Floating settings button — bottom-left corner */}
+      <button
+        onClick={() => useBrowser.getState().openSettings(true)}
+        title="Settings"
+        aria-label="Settings"
+        className="fixed bottom-4 left-4 z-50 h-10 w-10 rounded-xl glass border border-surface-300/60 flex items-center justify-center text-ink-600 hover:text-ink-900 hover:border-surface-400/80 shadow-raised transition-all"
+      >
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="2" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
     </div>
   )
 }

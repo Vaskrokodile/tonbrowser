@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useBrowser } from '../store/browser'
-import type { ProviderId, ProviderConfig } from '@shared/types'
+import type { ProviderId, ProviderConfig, BonsaiStatus } from '@shared/types'
 
 interface SettingsShape {
   activeProvider: ProviderId
@@ -19,9 +19,13 @@ export function SettingsModal() {
   const [ollamaStatus, setOllamaStatus] = useState<'idle' | 'checking' | 'ok' | 'fail'>('idle')
   const [apiKey, setApiKey] = useState('')
   const [saved, setSaved] = useState(false)
+  const [bonsai, setBonsai] = useState<BonsaiStatus>({ state: 'not-downloaded', progress: 0, error: null, serverPort: null })
 
   useEffect(() => {
     window.ton.settings.get().then((s) => setSettings(s as SettingsShape))
+    window.ton.bonsai.status().then(setBonsai)
+    const unsub = window.ton.bonsai.onStatusChange(setBonsai)
+    return unsub
   }, [])
 
   // Escape closes the modal.
@@ -139,6 +143,12 @@ export function SettingsModal() {
                 }
               />
             </div>
+          </section>
+
+          {/* Bonsai local model */}
+          <section>
+            <SectionLabel>Local Model — Bonsai 27B (1-bit)</SectionLabel>
+            <BonsaiModelSection status={bonsai} />
           </section>
 
           {/* Provider selection */}
@@ -323,5 +333,124 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
       <span className="block text-xs text-ink-500 mb-1.5 font-medium">{label}</span>
       {children}
     </label>
+  )
+}
+
+function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
+  const { state, progress, error } = status
+  const pct = Math.round(progress * 100)
+
+  return (
+    <div className="rounded-xl border border-surface-300/40 bg-surface-200/30 overflow-hidden">
+      {/* Model info header */}
+      <div className="flex items-center gap-3 px-4 py-3.5">
+        <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shrink-0 shadow-button">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2L12 7L17 7.5L13 11L14 16L10 13.5L6 16L7 11L3 7.5L8 7L10 2Z" fill="white" />
+          </svg>
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="text-sm font-semibold text-ink-900">Bonsai 27B — 1-bit</div>
+          <div className="text-xs text-ink-500 mt-0.5">3.9 GB · Qwen3.6-27B · runs locally on your RTX 3060</div>
+        </div>
+        <StateBadge state={state} />
+      </div>
+
+      {/* Progress bar (downloading) */}
+      {state === 'downloading' && (
+        <div className="px-4 pb-3.5">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-xs text-ink-500">Downloading… {pct}%</span>
+            <span className="text-xs text-ink-400">~3.9 GB</span>
+          </div>
+          <div className="h-2 rounded-full bg-surface-300/40 overflow-hidden">
+            <div
+              className="h-full bg-accent rounded-full transition-all duration-300"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Error */}
+      {state === 'error' && error && (
+        <div className="px-4 pb-3.5">
+          <div className="text-xs text-danger bg-danger/10 rounded-lg px-3 py-2">{error}</div>
+        </div>
+      )}
+
+      {/* Action buttons */}
+      <div className="px-4 pb-3.5 flex items-center gap-2.5">
+        {(state === 'not-downloaded' || state === 'error') && (
+          <button
+            onClick={() => window.ton.bonsai.download()}
+            className="h-9 px-4 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-all shadow-button"
+          >
+            Download Model
+          </button>
+        )}
+        {state === 'downloading' && (
+          <span className="text-xs text-ink-500">Please wait… downloading llama.cpp + model files</span>
+        )}
+        {state === 'downloaded' && (
+          <>
+            <button
+              onClick={() => window.ton.bonsai.load()}
+              className="h-9 px-4 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-all shadow-button"
+            >
+              Load & Start
+            </button>
+            <span className="text-xs text-ink-500">Model downloaded — click to load into VRAM</span>
+          </>
+        )}
+        {state === 'loading' && (
+          <span className="text-xs text-ink-500 flex items-center gap-2">
+            <span className="h-3 w-3 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+            Loading model into GPU…
+          </span>
+        )}
+        {state === 'ready' && (
+          <>
+            <span className="text-xs text-success flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-success" />
+              Running on localhost:8080
+            </span>
+            <div className="flex-1" />
+            <button
+              onClick={() => window.ton.bonsai.unload()}
+              className="h-9 px-4 rounded-xl text-sm font-medium bg-surface-0 text-ink-700 border border-surface-300 hover:border-surface-400 hover:text-ink-900 transition-all shadow-button"
+            >
+              Unload
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* Description */}
+      {state === 'not-downloaded' && (
+        <div className="px-4 pb-3.5 text-xs text-ink-500 leading-relaxed">
+          Bonsai 27B is a 1-bit quantized model that runs entirely on your GPU.
+          It can power the AI sidebar (chat + agent mode) with no internet connection.
+          Download includes the llama.cpp binary (~250 MB) + CUDA DLLs (~370 MB) + model weights (~3.5 GB).
+        </div>
+      )}
+    </div>
+  )
+}
+
+function StateBadge({ state }: { state: string }) {
+  const map: Record<string, { label: string; color: string }> = {
+    'not-downloaded': { label: 'Not installed', color: 'text-ink-500 bg-surface-300/40' },
+    'downloading': { label: 'Downloading', color: 'text-accent bg-accent-soft' },
+    'downloaded': { label: 'Ready to load', color: 'text-warn bg-warn/10' },
+    'loading': { label: 'Loading', color: 'text-accent bg-accent-soft' },
+    'ready': { label: 'Active', color: 'text-success bg-success/10' },
+    'error': { label: 'Error', color: 'text-danger bg-danger/10' },
+  }
+  const info = map[state] ?? map['not-downloaded']
+  return (
+    <span className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full ${info.color}`}>
+      {info.label}
+    </span>
   )
 }

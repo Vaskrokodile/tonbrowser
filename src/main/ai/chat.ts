@@ -1,10 +1,18 @@
 import { getSettings } from '../store.js'
 import { OllamaProvider } from './ollama.js'
+import { OpenAICompatProvider } from './openai-compat.js'
 import type { AIProvider } from './provider.js'
 import { extractPage } from './extract.js'
+import { isBonsaiReady, getBonsaiServerUrl } from './bonsai.js'
 import type { ChatMessage, PageSnapshot } from '@shared/types'
 
 export function buildProvider(): AIProvider {
+  // If the local Bonsai model is loaded, use it.
+  if (isBonsaiReady()) {
+    const url = getBonsaiServerUrl()
+    if (url) return new OpenAICompatProvider(url, 'bonsai')
+  }
+  // Fall back to the configured provider (Ollama, etc.)
   const settings = getSettings()
   const cfg = settings.providers[settings.activeProvider]
   return new OllamaProvider(cfg.baseUrl, cfg.model)

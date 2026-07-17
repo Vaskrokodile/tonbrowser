@@ -30,6 +30,13 @@ import { runAgent, cancelAgent, resolveConfirmation } from './ai/agent.js'
 import { OllamaProvider } from './ai/ollama.js'
 import { getMainWindow } from './window.js'
 import { buildProvider, chat } from './ai/chat.js'
+import {
+  checkBonsaiStatus,
+  downloadBonsai,
+  loadBonsai,
+  stopServer,
+  getBonsaiStatus
+} from './ai/bonsai.js'
 
 export function registerIpcHandlers(): void {
   initTabManagement()
@@ -128,4 +135,10 @@ export function registerIpcHandlers(): void {
     win.on('maximize', sendMaximizeState)
     win.on('unmaximize', sendMaximizeState)
   }
+
+  // ---- Bonsai local model ----
+  ipcMain.handle(IPC.BONSAI_STATUS, () => checkBonsaiStatus())
+  ipcMain.handle(IPC.BONSAI_DOWNLOAD, async () => { await downloadBonsai(); return getBonsaiStatus() })
+  ipcMain.handle(IPC.BONSAI_LOAD, async () => { await loadBonsai(); return getBonsaiStatus() })
+  ipcMain.handle(IPC.BONSAI_UNLOAD, () => { stopServer(); return getBonsaiStatus() })
 }

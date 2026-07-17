@@ -3,7 +3,9 @@ import { getMainWindow } from '../window.js'
 import { getActiveTabId, navigateTab, goBack, goForward } from '../tabs.js'
 import { getSettings, getSecret } from '../store.js'
 import { OllamaProvider } from './ollama.js'
+import { OpenAICompatProvider } from './openai-compat.js'
 import type { AIProvider } from './provider.js'
+import { isBonsaiReady, getBonsaiServerUrl } from './bonsai.js'
 import { AGENT_TOOLS, summarizeAction, requiresConfirmation } from './tools.js'
 import {
   extractPage,
@@ -25,6 +27,11 @@ import type {
 
 // Builds the provider instance from current settings.
 function buildProvider(): AIProvider {
+  // If the local Bonsai model is loaded, use it.
+  if (isBonsaiReady()) {
+    const url = getBonsaiServerUrl()
+    if (url) return new OpenAICompatProvider(url, 'bonsai')
+  }
   const settings = getSettings()
   const cfg = settings.providers[settings.activeProvider]
   switch (cfg.id) {

@@ -57,6 +57,13 @@ export interface TonApi {
     isMaximized: () => Promise<boolean>
     onMaximizeChange: (cb: (maximized: boolean) => void) => () => void
   }
+  bonsai: {
+    status: () => Promise<import('@shared/types').BonsaiStatus>
+    download: () => Promise<import('@shared/types').BonsaiStatus>
+    load: () => Promise<import('@shared/types').BonsaiStatus>
+    unload: () => Promise<import('@shared/types').BonsaiStatus>
+    onStatusChange: (cb: (status: import('@shared/types').BonsaiStatus) => void) => () => void
+  }
 }
 
 declare global {

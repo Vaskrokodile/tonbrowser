@@ -102,6 +102,19 @@ const api = {
       ipcRenderer.on(IPC.WINDOW_ON_MAXIMIZE_CHANGE, h)
       return () => ipcRenderer.removeListener(IPC.WINDOW_ON_MAXIMIZE_CHANGE, h)
     }
+  },
+
+  // Bonsai local model management
+  bonsai: {
+    status: () => ipcRenderer.invoke(IPC.BONSAI_STATUS),
+    download: () => ipcRenderer.invoke(IPC.BONSAI_DOWNLOAD),
+    load: () => ipcRenderer.invoke(IPC.BONSAI_LOAD),
+    unload: () => ipcRenderer.invoke(IPC.BONSAI_UNLOAD),
+    onStatusChange: (cb: (status: import('@shared/types').BonsaiStatus) => void) => {
+      const h = (_e: unknown, status: import('@shared/types').BonsaiStatus) => cb(status)
+      ipcRenderer.on(IPC.BONSAI_ON_STATUS_CHANGE, h)
+      return () => ipcRenderer.removeListener(IPC.BONSAI_ON_STATUS_CHANGE, h)
+    }
   }
 }
 
