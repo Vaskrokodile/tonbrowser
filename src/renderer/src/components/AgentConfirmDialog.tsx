@@ -8,7 +8,7 @@ export function AgentConfirmDialog() {
   const { action } = pending
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink-900/30 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center modal-overlay-strong backdrop-blur-sm animate-fade-in">
       <div className="w-[460px] max-w-[90vw] glass-panel rounded-2xl overflow-hidden animate-slide-up">
         <div className="px-5 pt-5 pb-3">
           <div className="flex items-center gap-3 mb-3">
@@ -24,7 +24,7 @@ export function AgentConfirmDialog() {
               <p className="text-xs text-ink-500 mt-0.5">Review before approving</p>
             </div>
           </div>
-          <div className="rounded-xl border border-surface-300/60 bg-white/70 px-3.5 py-3">
+          <div className="rounded-xl border border-surface-300/60 bg-surface-0/70 px-3.5 py-3">
             <div className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold mb-1">Action</div>
             <div className="text-sm text-ink-900 font-mono">{action.summary}</div>
           </div>

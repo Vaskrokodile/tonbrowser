@@ -14,6 +14,7 @@ interface StoreData {
     providers: Record<ProviderId, ProviderConfig>
     sidebarWidth: number
     commandPaletteLastQuery: string
+    theme?: 'light' | 'dark'
   }
 }
 

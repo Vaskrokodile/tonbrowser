@@ -2,6 +2,135 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Theme variables ---- */
+/* Colors are stored as space-separated RGB channels (e.g. "255 255 255")
+   so Tailwind's opacity modifier (bg-surface-300/50) works natively via
+   rgb(var(--c-surface-300) / <alpha-value>). */
+
+/* Light: soft whites, layered translucency, restrained blue accent. */
+:root {
+  --c-surface-0: 255 255 255;
+  --c-surface-50: 251 252 253;
+  --c-surface-100: 244 246 249;
+  --c-surface-200: 238 241 246;
+  --c-surface-300: 227 232 240;
+  --c-surface-400: 212 219 230;
+  --c-surface-500: 184 194 210;
+
+  --c-ink-900: 15 23 42;
+  --c-ink-800: 30 41 59;
+  --c-ink-700: 51 65 85;
+  --c-ink-600: 71 85 105;
+  --c-ink-500: 100 116 139;
+  --c-ink-400: 148 163 184;
+  --c-ink-300: 203 213 225;
+  --c-ink-200: 226 232 240;
+
+  --c-accent: 59 109 246;
+  --c-accent-hover: 84 133 255;
+  --c-accent-soft: 232 239 255;
+  --c-accent-ring: 59 109 246;
+
+  --c-danger: 229 72 77;
+  --c-success: 48 164 108;
+  --c-warn: 245 166 35;
+
+  --shadow-glass: 0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+  --shadow-glass-strong: 0 1px 0 rgba(255,255,255,0.95) inset, 0 1px 3px rgba(15,23,42,0.06), 0 12px 32px rgba(15,23,42,0.08);
+  --shadow-panel: 0 1px 0 rgba(255,255,255,0.9) inset, 0 2px 4px rgba(15,23,42,0.05), 0 20px 48px rgba(15,23,42,0.10);
+  --shadow-raised: 0 1px 2px rgba(15,23,42,0.08), 0 4px 12px rgba(15,23,42,0.06);
+  --shadow-button: 0 1px 0 rgba(255,255,255,0.4) inset, 0 1px 2px rgba(15,23,42,0.12);
+  --shadow-button-hover: 0 1px 0 rgba(255,255,255,0.5) inset, 0 2px 6px rgba(15,23,42,0.16);
+  --shadow-inner: inset 0 1px 2px rgba(15,23,42,0.06);
+
+  --glass-bg: 255 255 255;
+  --glass-bg-alpha: 0.70;
+  --glass-border: 255 255 255;
+  --glass-border-alpha: 0.60;
+  --glass-panel-bg: 255 255 255;
+  --glass-panel-bg-alpha: 0.80;
+  --glass-panel-border: 227 232 240;
+  --glass-panel-border-alpha: 0.60;
+  --glass-recessed-bg: 238 241 246;
+  --glass-recessed-bg-alpha: 0.60;
+  --glass-recessed-border: 227 232 240;
+  --glass-recessed-border-alpha: 0.50;
+
+  --ambient-gradient: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(59, 109, 246, 0.06), transparent 60%),
+                      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(59, 109, 246, 0.04), transparent 60%);
+
+  --scrollbar-thumb: rgba(15, 23, 42, 0.12);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.20);
+
+  --modal-overlay: rgba(15, 23, 42, 0.20);
+  --modal-overlay-strong: rgba(15, 23, 42, 0.30);
+}
+
+/* Dark: deep slate, liquid glass with cool blue tint. Premium, not neon. */
+.dark {
+  --c-surface-0: 26 29 36;
+  --c-surface-50: 22 25 32;
+  --c-surface-100: 15 17 22;
+  --c-surface-200: 24 28 37;
+  --c-surface-300: 34 39 52;
+  --c-surface-400: 46 52 69;
+  --c-surface-500: 61 68 88;
+
+  --c-ink-900: 241 245 249;
+  --c-ink-800: 226 232 240;
+  --c-ink-700: 203 213 225;
+  --c-ink-600: 148 163 184;
+  --c-ink-500: 100 116 139;
+  --c-ink-400: 71 85 105;
+  --c-ink-300: 51 65 85;
+  --c-ink-200: 30 41 59;
+
+  --c-accent: 91 140 255;
+  --c-accent-hover: 122 163 255;
+  --c-accent-soft: 91 140 255;
+  --c-accent-soft-alpha: 0.12;
+  --c-accent-ring: 91 140 255;
+
+  --c-danger: 255 92 92;
+  --c-success: 62 207 142;
+  --c-warn: 245 181 68;
+
+  --shadow-glass: 0 1px 0 rgba(255,255,255,0.04) inset, 0 1px 2px rgba(0,0,0,0.20), 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-glass-strong: 0 1px 0 rgba(255,255,255,0.05) inset, 0 1px 3px rgba(0,0,0,0.25), 0 12px 32px rgba(0,0,0,0.45);
+  --shadow-panel: 0 1px 0 rgba(255,255,255,0.04) inset, 0 2px 4px rgba(0,0,0,0.30), 0 20px 48px rgba(0,0,0,0.50);
+  --shadow-raised: 0 1px 2px rgba(0,0,0,0.30), 0 4px 12px rgba(0,0,0,0.25);
+  --shadow-button: 0 1px 0 rgba(255,255,255,0.06) inset, 0 1px 2px rgba(0,0,0,0.25);
+  --shadow-button-hover: 0 1px 0 rgba(255,255,255,0.08) inset, 0 2px 6px rgba(0,0,0,0.30);
+  --shadow-inner: inset 0 1px 2px rgba(0,0,0,0.20);
+
+  --glass-bg: 26 29 36;
+  --glass-bg-alpha: 0.70;
+  --glass-border: 255 255 255;
+  --glass-border-alpha: 0.06;
+  --glass-panel-bg: 22 25 32;
+  --glass-panel-bg-alpha: 0.85;
+  --glass-panel-border: 255 255 255;
+  --glass-panel-border-alpha: 0.06;
+  --glass-recessed-bg: 24 28 37;
+  --glass-recessed-bg-alpha: 0.60;
+  --glass-recessed-border: 34 39 52;
+  --glass-recessed-border-alpha: 0.60;
+
+  --ambient-gradient: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(91, 140, 255, 0.05), transparent 60%),
+                      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(91, 140, 255, 0.03), transparent 60%);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.16);
+
+  --modal-overlay: rgba(0, 0, 0, 0.50);
+  --modal-overlay-strong: rgba(0, 0, 0, 0.60);
+}
+
+/* Default alpha values for accent-soft (light mode) */
+:root {
+  --c-accent-soft-alpha: 1.0;
+}
+
 @layer base {
   html, body, #root {
     height: 100%;
@@ -9,53 +138,55 @@
     padding: 0;
   }
   body {
-    @apply bg-surface-100 text-ink-800 font-sans antialiased;
+    @apply text-ink-800 font-sans antialiased;
+    background-color: rgb(var(--c-surface-100));
     user-select: none;
     overflow: hidden;
-    /* Subtle ambient gradient — the "light" behind the glass. */
-    background-image:
-      radial-gradient(ellipse 80% 60% at 20% 0%, rgba(59, 109, 246, 0.06), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(59, 109, 246, 0.04), transparent 60%);
+    background-image: var(--ambient-gradient);
     background-attachment: fixed;
+    transition: background-color 200ms ease, color 200ms ease;
   }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb {
-    background: rgba(15, 23, 42, 0.12);
+    background: var(--scrollbar-thumb);
     border-radius: 8px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(15, 23, 42, 0.20);
+    background: var(--scrollbar-thumb-hover);
     background-clip: padding-box;
   }
 }
 
 @layer components {
-  /* Liquid glass surface — the core building block.
-     White, translucent, layered inner-highlight + soft outer shadow. */
   .glass {
-    @apply bg-white/70 backdrop-blur-glass border border-white/60;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+    background-color: rgb(var(--glass-bg) / var(--glass-bg-alpha));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+    box-shadow: var(--shadow-glass);
   }
   .glass-panel {
-    @apply bg-white/80 backdrop-blur-glass border border-surface-300/60;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 1px 3px rgba(15,23,42,0.05), 0 12px 32px rgba(15,23,42,0.07);
+    background-color: rgb(var(--glass-panel-bg) / var(--glass-panel-bg-alpha));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgb(var(--glass-panel-border) / var(--glass-panel-border-alpha));
+    box-shadow: var(--shadow-glass-strong);
   }
   .glass-recessed {
-    @apply bg-surface-200/60 border border-surface-300/50;
-    box-shadow: inset 0 1px 2px rgba(15,23,42,0.05);
+    background-color: rgb(var(--glass-recessed-bg) / var(--glass-recessed-bg-alpha));
+    border: 1px solid rgb(var(--glass-recessed-border) / var(--glass-recessed-border-alpha));
+    box-shadow: var(--shadow-inner);
   }
 
-  /* Buttons — tactile, layered, with inner highlight for "glass" feel. */
   .btn-ghost {
-    @apply inline-flex items-center justify-center h-8 w-8 rounded-lg text-ink-500
-           transition-all duration-150;
+    @apply inline-flex items-center justify-center h-8 w-8 rounded-lg text-ink-500 transition-all duration-150;
   }
   .btn-ghost:hover {
     @apply text-ink-800 bg-surface-300/50;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 1px 2px rgba(15,23,42,0.06);
+    box-shadow: var(--shadow-button);
   }
   .btn-ghost:active {
     @apply bg-surface-400/50;
@@ -72,13 +203,18 @@
 
   .btn-accent {
     @apply inline-flex items-center justify-center px-4 h-9 rounded-lg
-           bg-accent text-white text-sm font-medium
-           transition-all duration-150;
+           bg-accent text-white text-sm font-medium transition-all duration-150;
     box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 1px 2px rgba(59,109,246,0.3), 0 4px 12px rgba(59,109,246,0.2);
+  }
+  .dark .btn-accent {
+    box-shadow: 0 1px 0 rgba(255,255,255,0.10) inset, 0 1px 2px rgba(91,140,255,0.25), 0 4px 12px rgba(91,140,255,0.15);
   }
   .btn-accent:hover {
     @apply bg-accent-hover;
     box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 2px 4px rgba(59,109,246,0.35), 0 6px 16px rgba(59,109,246,0.25);
+  }
+  .dark .btn-accent:hover {
+    box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset, 0 2px 4px rgba(91,140,255,0.30), 0 6px 16px rgba(91,140,255,0.20);
   }
   .btn-accent:active { transform: scale(0.97); }
   .btn-accent:disabled {
@@ -88,30 +224,36 @@
 
   .btn-secondary {
     @apply inline-flex items-center justify-center px-4 h-9 rounded-lg
-           bg-white text-ink-700 text-sm font-medium border border-surface-300
+           bg-surface-0 text-ink-700 text-sm font-medium border border-surface-300
            transition-all duration-150;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 1px 2px rgba(15,23,42,0.06);
+    box-shadow: var(--shadow-button);
   }
   .btn-secondary:hover {
     @apply bg-surface-50 border-surface-400 text-ink-900;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 2px 6px rgba(15,23,42,0.08);
+    box-shadow: var(--shadow-button-hover);
   }
   .btn-secondary:active { transform: scale(0.97); }
 
-  /* Inputs — glass with focus ring. */
   .input-base {
-    @apply bg-white/80 border border-surface-300 rounded-lg px-3 py-2
-           text-sm text-ink-900 placeholder:text-ink-400
-           transition-all duration-150;
-    box-shadow: inset 0 1px 2px rgba(15,23,42,0.04);
+    @apply rounded-lg px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 transition-all duration-150;
+    background-color: rgb(var(--c-surface-0));
+    border: 1px solid rgb(var(--c-surface-300));
+    box-shadow: var(--shadow-inner);
   }
   .input-base:focus {
-    @apply border-accent bg-white outline-none;
-    box-shadow: 0 0 0 3px rgba(59, 109, 246, 0.15), inset 0 1px 2px rgba(15,23,42,0.03);
+    @apply border-accent outline-none;
+    background-color: rgb(var(--c-surface-0));
+    box-shadow: 0 0 0 3px rgb(var(--c-accent-ring) / 0.2), var(--shadow-inner);
   }
 
-  /* Pill / chip — for status badges, tags. */
   .chip {
     @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium;
+  }
+
+  .modal-overlay {
+    background-color: var(--modal-overlay);
+  }
+  .modal-overlay-strong {
+    background-color: var(--modal-overlay-strong);
   }
 }

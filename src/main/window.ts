@@ -1,6 +1,7 @@
 import { BrowserWindow, shell } from 'electron'
 import { join } from 'path'
 import { SESSION_PARTITION } from './index.js'
+import { getSettings } from './store.js'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -9,12 +10,15 @@ export function getMainWindow(): BrowserWindow | null {
 }
 
 export function createMainWindow(): BrowserWindow {
+  // Match the window background to the persisted theme to avoid a flash.
+  const settings = getSettings()
+  const isDark = settings.theme === 'dark'
   mainWindow = new BrowserWindow({
     width: 1440,
     height: 900,
     minWidth: 900,
     minHeight: 600,
-    backgroundColor: '#f4f6f9',
+    backgroundColor: isDark ? '#0f1116' : '#f4f6f9',
     titleBarStyle: 'hiddenInset',
     frame: process.platform === 'darwin' ? false : true,
     trafficLightPosition: process.platform === 'darwin' ? { x: 16, y: 18 } : undefined,

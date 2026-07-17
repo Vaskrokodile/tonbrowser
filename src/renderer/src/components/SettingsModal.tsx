@@ -7,10 +7,13 @@ interface SettingsShape {
   providers: Record<ProviderId, ProviderConfig>
   sidebarWidth: number
   commandPaletteLastQuery: string
+  theme?: 'light' | 'dark'
 }
 
 export function SettingsModal() {
   const close = useBrowser((s) => s.openSettings)
+  const theme = useBrowser((s) => s.theme)
+  const setTheme = useBrowser((s) => s.setTheme)
   const [settings, setSettings] = useState<SettingsShape | null>(null)
   const [ollamaModels, setOllamaModels] = useState<string[]>([])
   const [ollamaStatus, setOllamaStatus] = useState<'idle' | 'checking' | 'ok' | 'fail'>('idle')
@@ -20,6 +23,20 @@ export function SettingsModal() {
   useEffect(() => {
     window.ton.settings.get().then((s) => setSettings(s as SettingsShape))
   }, [])
+
+  // Escape closes the modal — also handled globally in App.tsx, but this
+  // ensures it works even if focus is inside the modal.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        e.stopPropagation()
+        close(false)
+      }
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [close])
 
   const refreshOllama = async () => {
     setOllamaStatus('checking')
@@ -63,7 +80,7 @@ export function SettingsModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/20 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay backdrop-blur-sm animate-fade-in"
       onClick={() => close(false)}
     >
       <div
@@ -81,14 +98,53 @@ export function SettingsModal() {
             </div>
             <h2 className="text-sm font-semibold text-ink-900">Settings</h2>
           </div>
-          <button onClick={() => close(false)} className="btn-ghost" aria-label="Close">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <button
+            onClick={() => close(false)}
+            className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-surface-300/50 transition-all"
+            aria-label="Close settings"
+            title="Close (Esc)"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
           </button>
         </div>
 
         <div className="p-5 space-y-6">
+          {/* Appearance — theme toggle */}
+          <section>
+            <h3 className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold mb-2.5">Appearance</h3>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => setTheme('light')}
+                className={`h-11 rounded-xl text-sm font-medium transition-all border flex items-center justify-center gap-2 ${
+                  theme === 'light'
+                    ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_var(--c-accent-ring)]'
+                    : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
+                }`}
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+                Light
+              </button>
+              <button
+                onClick={() => setTheme('dark')}
+                className={`h-11 rounded-xl text-sm font-medium transition-all border flex items-center justify-center gap-2 ${
+                  theme === 'dark'
+                    ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_var(--c-accent-ring)]'
+                    : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
+                }`}
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3A5.5 5.5 0 1 0 13 9.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                </svg>
+                Dark
+              </button>
+            </div>
+          </section>
+
           {/* Provider selection */}
           <section>
             <h3 className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold mb-2.5">AI Provider</h3>
@@ -99,8 +155,8 @@ export function SettingsModal() {
                   onClick={() => setSettings({ ...settings, activeProvider: p })}
                   className={`h-11 rounded-xl text-sm font-medium capitalize transition-all border ${
                     settings.activeProvider === p
-                      ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_rgba(59,109,246,0.1)]'
-                      : 'bg-white border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
+                      ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_var(--c-accent-ring)]'
+                      : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
                   }`}
                 >
                   {p}
@@ -191,7 +247,7 @@ export function SettingsModal() {
           </section>
 
           {/* Privacy note */}
-          <section className="rounded-xl border border-surface-300/60 bg-surface-100/60 px-4 py-3">
+          <section className="rounded-xl border border-surface-300/60 bg-surface-200/40 px-4 py-3">
             <div className="flex items-start gap-2.5">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-ink-500 shrink-0 mt-0.5">
                 <path d="M8 1L13 3V8C13 10.5 10.8 13 8 14C5.2 13 3 10.5 3 8V3L8 1Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />

@@ -10,6 +10,7 @@ interface BrowserStore {
   sidebarWidth: number
   settingsOpen: boolean
   paletteOpen: boolean
+  theme: 'light' | 'dark'
 
   init: () => Promise<void>
   setTabs: (activeId: string | null, tabs: TabState[]) => void
@@ -24,6 +25,8 @@ interface BrowserStore {
   setSidebarWidth: (w: number) => void
   openSettings: (open: boolean) => void
   openPalette: (open: boolean) => void
+  toggleTheme: () => void
+  setTheme: (t: 'light' | 'dark') => void
 }
 
 export const useBrowser = create<BrowserStore>((set, get) => ({
@@ -33,15 +36,21 @@ export const useBrowser = create<BrowserStore>((set, get) => ({
   sidebarWidth: 380,
   settingsOpen: false,
   paletteOpen: false,
+  theme: 'light',
 
   init: async () => {
     // Subscribe to tab state changes from main.
     ton.tab.onStateChanged((payload) => {
       set({ tabs: payload.tabs, activeId: payload.activeId })
     })
-    // Load persisted sidebar width from settings.
+    // Load persisted settings.
     const settings = await ton.settings.get()
     if (settings?.sidebarWidth) set({ sidebarWidth: settings.sidebarWidth })
+    // Load theme — check persisted setting, fall back to system preference.
+    const persisted = (settings as Record<string, unknown>)?.theme as 'light' | 'dark' | undefined
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const initial = persisted ?? (prefersDark ? 'dark' : 'light')
+    get().setTheme(initial)
     // Create the first tab if none exist.
     const tabs = await ton.tab.list()
     if (tabs.length === 0) {
@@ -91,5 +100,16 @@ export const useBrowser = create<BrowserStore>((set, get) => ({
     ton.settings.set({ sidebarWidth: w })
   },
   openSettings: (open) => set({ settingsOpen: open }),
-  openPalette: (open) => set({ paletteOpen: open })
+  openPalette: (open) => set({ paletteOpen: open }),
+
+  toggleTheme: () => {
+    const next = get().theme === 'light' ? 'dark' : 'light'
+    get().setTheme(next)
+  },
+  setTheme: (t) => {
+    set({ theme: t })
+    document.documentElement.classList.toggle('dark', t === 'dark')
+    try { localStorage.setItem('tonbrowser-theme', t) } catch { /* ignore */ }
+    ton.settings.set({ theme: t })
+  }
 }))

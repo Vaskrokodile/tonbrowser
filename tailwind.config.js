@@ -1,54 +1,53 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/renderer/index.html', './src/renderer/src/**/*.{ts,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        // Light liquid-glass palette. Soft whites, layered translucency,
-        // restrained accent. Premium, not trendy.
+        // Semantic tokens backed by CSS variables (RGB channels).
+        // Opacity modifiers work natively: bg-surface-300/50 → rgb(var(--c-surface-300) / 0.5)
         surface: {
-          0: '#ffffff',         // pure white — top of glass stack
-          50: '#fbfcfd',        // near-white panel
-          100: '#f4f6f9',       // base canvas
-          200: '#eef1f6',       // recessed
-          300: '#e3e8f0',       // borders / dividers
-          400: '#d4dbe6',       // strong border
-          500: '#b8c2d2'        // muted border
+          0: 'rgb(var(--c-surface-0) / <alpha-value>)',
+          50: 'rgb(var(--c-surface-50) / <alpha-value>)',
+          100: 'rgb(var(--c-surface-100) / <alpha-value>)',
+          200: 'rgb(var(--c-surface-200) / <alpha-value>)',
+          300: 'rgb(var(--c-surface-300) / <alpha-value>)',
+          400: 'rgb(var(--c-surface-400) / <alpha-value>)',
+          500: 'rgb(var(--c-surface-500) / <alpha-value>)'
         },
         ink: {
-          900: '#0f172a',       // primary text
-          800: '#1e293b',       // headings
-          700: '#334155',       // body
-          600: '#475569',       // secondary
-          500: '#64748b',       // tertiary
-          400: '#94a3b8',       // muted
-          300: '#cbd5e1',       // placeholder
-          200: '#e2e8f0'        // faint
+          900: 'rgb(var(--c-ink-900) / <alpha-value>)',
+          800: 'rgb(var(--c-ink-800) / <alpha-value>)',
+          700: 'rgb(var(--c-ink-700) / <alpha-value>)',
+          600: 'rgb(var(--c-ink-600) / <alpha-value>)',
+          500: 'rgb(var(--c-ink-500) / <alpha-value>)',
+          400: 'rgb(var(--c-ink-400) / <alpha-value>)',
+          300: 'rgb(var(--c-ink-300) / <alpha-value>)',
+          200: 'rgb(var(--c-ink-200) / <alpha-value>)'
         },
         accent: {
-          DEFAULT: '#3b6df6',   // refined blue, not Tailwind default
-          hover: '#5485ff',
-          soft: '#e8efff',      // tinted background
-          ring: '#3b6df633'
+          DEFAULT: 'rgb(var(--c-accent) / <alpha-value>)',
+          hover: 'rgb(var(--c-accent-hover) / <alpha-value>)',
+          soft: 'rgb(var(--c-accent-soft) / <alpha-value>)',
+          ring: 'rgb(var(--c-accent-ring) / <alpha-value>)'
         },
-        danger: '#e5484d',
-        success: '#30a46c',
-        warn: '#f5a623'
+        danger: 'rgb(var(--c-danger) / <alpha-value>)',
+        success: 'rgb(var(--c-success) / <alpha-value>)',
+        warn: 'rgb(var(--c-warn) / <alpha-value>)'
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono: ['JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', 'monospace']
       },
       boxShadow: {
-        // Liquid glass — layered, soft, never harsh neon glow.
-        glass: '0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06)',
-        glassStrong: '0 1px 0 rgba(255,255,255,0.95) inset, 0 1px 3px rgba(15,23,42,0.06), 0 12px 32px rgba(15,23,42,0.08)',
-        panel: '0 1px 0 rgba(255,255,255,0.9) inset, 0 2px 4px rgba(15,23,42,0.05), 0 20px 48px rgba(15,23,42,0.10)',
-        raised: '0 1px 2px rgba(15,23,42,0.08), 0 4px 12px rgba(15,23,42,0.06)',
-        button: '0 1px 0 rgba(255,255,255,0.4) inset, 0 1px 2px rgba(15,23,42,0.12)',
-        buttonHover: '0 1px 0 rgba(255,255,255,0.5) inset, 0 2px 6px rgba(15,23,42,0.16)',
-        focus: '0 0 0 3px var(--tw-shadow-color)',
-        inner: 'inset 0 1px 2px rgba(15,23,42,0.06)'
+        glass: 'var(--shadow-glass)',
+        glassStrong: 'var(--shadow-glass-strong)',
+        panel: 'var(--shadow-panel)',
+        raised: 'var(--shadow-raised)',
+        button: 'var(--shadow-button)',
+        buttonHover: 'var(--shadow-button-hover)',
+        inner: 'var(--shadow-inner)'
       },
       backdropBlur: {
         glass: '20px',

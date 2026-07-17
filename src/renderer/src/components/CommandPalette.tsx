@@ -57,7 +57,7 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] bg-ink-900/20 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] modal-overlay backdrop-blur-sm animate-fade-in"
       onClick={() => browser.openPalette(false)}
     >
       <div

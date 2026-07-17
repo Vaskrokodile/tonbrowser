@@ -17,8 +17,8 @@ export function TabBar() {
             onClick={() => setActive(tab.id)}
             className={`group flex items-center gap-2 h-8 pl-3 pr-2 rounded-lg cursor-pointer min-w-[150px] max-w-[230px] transition-all duration-150 ${
               isActive
-                ? 'bg-white text-ink-900 shadow-raised border border-surface-300/70'
-                : 'text-ink-500 hover:bg-white/50 hover:text-ink-700 border border-transparent'
+                ? 'bg-surface-0 text-ink-900 shadow-raised border border-surface-300/70'
+                : 'text-ink-500 hover:bg-surface-0/50 hover:text-ink-700 border border-transparent'
             }`}
           >
             {tab.isLoading ? (

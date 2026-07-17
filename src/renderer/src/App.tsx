@@ -24,6 +24,7 @@ export default function App() {
     initAI()
   }, [initBrowser, initAI])
 
+  // Global keyboard shortcuts.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const mod = e.ctrlKey || e.metaKey
@@ -40,14 +41,21 @@ export default function App() {
         e.preventDefault()
         const id = useBrowser.getState().activeId
         if (id) useBrowser.getState().closeTab(id)
+      } else if (mod && e.shiftKey && e.key.toLowerCase() === 'l') {
+        e.preventDefault()
+        useBrowser.getState().toggleTheme()
       } else if (e.key === 'Escape') {
-        useBrowser.getState().openPalette(false)
+        // Escape closes whatever is on top: palette, then settings.
+        const st = useBrowser.getState()
+        if (st.paletteOpen) st.openPalette(false)
+        else if (st.settingsOpen) st.openSettings(false)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // Measure content area and report bounds to main (positions the WebContentsView).
   useLayoutEffect(() => {
     const report = () => {
       const el = contentRef.current
@@ -72,7 +80,7 @@ export default function App() {
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-surface-100">
-      {/* Title-bar drag region — glass, with brand mark. */}
+      {/* Title-bar drag region — glass, with brand mark + theme toggle. */}
       <div
         className="h-10 flex items-center px-4 select-none glass border-b border-surface-300/40"
         style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
@@ -86,6 +94,8 @@ export default function App() {
           </div>
           <span className="text-xs text-ink-600 font-semibold tracking-tight">TonBrowser</span>
         </div>
+        <div className="flex-1" />
+        <ThemeToggle />
       </div>
 
       <TabBar />
@@ -97,8 +107,8 @@ export default function App() {
             <div className="text-center">
               <div className="h-12 w-12 rounded-2xl glass mx-auto mb-3 flex items-center justify-center">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9" stroke="#94a3b8" strokeWidth="1.5" />
-                  <path d="M12 7v5l3 2" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" />
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" className="text-ink-400" />
+                  <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="text-ink-400" />
                 </svg>
               </div>
               <div className="text-ink-500 text-sm font-medium">Type a URL or search above</div>
@@ -114,5 +124,30 @@ export default function App() {
       {settingsOpen && <SettingsModal />}
       {pendingConfirm && <AgentConfirmDialog />}
     </div>
+  )
+}
+
+function ThemeToggle() {
+  const theme = useBrowser((s) => s.theme)
+  const toggleTheme = useBrowser((s) => s.toggleTheme)
+  return (
+    <button
+      onClick={toggleTheme}
+      className="btn-ghost h-7 w-7"
+      style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+      aria-label="Toggle theme"
+      title="Toggle theme (Ctrl+Shift+L)"
+    >
+      {theme === 'light' ? (
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+          <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3A5.5 5.5 0 1 0 13 9.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
+      ) : (
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      )}
+    </button>
   )
 }

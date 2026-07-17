@@ -60,7 +60,7 @@ export function AISidebar({ width }: Props) {
         className="absolute left-[-3px] top-0 bottom-0 w-[6px] cursor-ew-resize hover:bg-accent/20 transition-colors z-10"
       />
 
-      {/* Header with mode switcher */}
+      {/* Header with mode switcher + close button */}
       <div className="flex items-center gap-1 px-3 h-12 border-b border-surface-300/40 shrink-0">
         <div className="flex items-center gap-1.5 mr-2">
           <div className="h-6 w-6 rounded-lg bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
@@ -73,7 +73,7 @@ export function AISidebar({ width }: Props) {
         <ModeButton active={mode === 'agent'} onClick={() => setMode('agent')}>Agent</ModeButton>
         <div className="flex-1" />
         {mode === 'chat' && (
-          <label className="flex items-center gap-1.5 text-[11px] text-ink-500 cursor-pointer select-none">
+          <label className="flex items-center gap-1.5 text-[11px] text-ink-500 cursor-pointer select-none mr-1">
             <input
               type="checkbox"
               checked={withPageContext}
@@ -83,6 +83,16 @@ export function AISidebar({ width }: Props) {
             <span>Page</span>
           </label>
         )}
+        <button
+          onClick={() => useBrowser.getState().toggleSidebar()}
+          className="h-7 w-7 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-surface-300/50 transition-all shrink-0"
+          aria-label="Close sidebar"
+          title="Close sidebar (Ctrl+B)"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
 
       {mode === 'chat' ? (
@@ -118,7 +128,7 @@ export function AISidebar({ width }: Props) {
             {!activeRun && <EmptyState mode="agent" />}
             {activeRun && (
               <>
-                <div className="rounded-xl border border-surface-300/70 bg-white/80 px-3.5 py-3 shadow-raised">
+                <div className="rounded-xl border border-surface-300/70 bg-surface-0/80 px-3.5 py-3 shadow-raised">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold">Goal</span>
                     <StatusBadge status={activeRun.status} />
@@ -137,7 +147,7 @@ export function AISidebar({ width }: Props) {
             {agentRunning ? (
               <button
                 onClick={cancelAgent}
-                className="w-full h-10 rounded-xl bg-white border border-surface-300 hover:border-danger/40 hover:text-danger text-sm text-ink-700 font-medium transition-all shadow-button"
+                className="w-full h-10 rounded-xl bg-surface-0 border border-surface-300 hover:border-danger/40 hover:text-danger text-sm text-ink-700 font-medium transition-all shadow-button"
               >
                 Stop agent
               </button>
@@ -165,7 +175,7 @@ function ModeButton({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       className={`px-3 h-7 rounded-lg text-xs font-medium transition-all duration-150 ${
         active
-          ? 'bg-white text-ink-900 shadow-button border border-surface-300/60'
+          ? 'bg-surface-0 text-ink-900 shadow-button border border-surface-300/60'
           : 'text-ink-500 hover:text-ink-800 hover:bg-surface-300/40'
       }`}
     >
@@ -210,7 +220,7 @@ function Message({ role, content, streaming }: { role: 'user' | 'assistant'; con
         className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words ${
           isUser
             ? 'bg-accent text-white rounded-br-md shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_2px_8px_rgba(59,109,246,0.25)]'
-            : 'bg-white/80 text-ink-800 border border-surface-300/60 rounded-bl-md shadow-raised'
+            : 'bg-surface-0/80 text-ink-800 border border-surface-300/60 rounded-bl-md shadow-raised'
         }`}
       >
         {content || (streaming ? <span className="text-ink-400">…</span> : '')}
@@ -232,7 +242,7 @@ function StepCard({ step }: { step: import('@shared/types').AgentStep }) {
   const meta = statusMeta[step.status] ?? statusMeta.pending
 
   return (
-    <div className="rounded-xl border border-surface-300/60 bg-white/70 px-3.5 py-2.5 shadow-raised animate-slide-in-right">
+    <div className="rounded-xl border border-surface-300/60 bg-surface-0/70 px-3.5 py-2.5 shadow-raised animate-slide-in-right">
       {step.thought && (
         <div className="text-xs text-ink-600 mb-2 leading-relaxed italic">{step.thought}</div>
       )}
@@ -294,7 +304,7 @@ function ChatInput({
 
   return (
     <div className={`flex items-end gap-2 rounded-xl p-2 transition-all duration-150 ${
-      disabled ? 'bg-surface-200/50' : 'bg-white/80 border border-surface-300 shadow-inner'
+      disabled ? 'bg-surface-200/50' : 'bg-surface-0/80 border border-surface-300 shadow-inner'
     } focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgba(59,109,246,0.12)]`}>
       <textarea
         ref={ref}

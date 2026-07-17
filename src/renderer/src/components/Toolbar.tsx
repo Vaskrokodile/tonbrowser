@@ -53,8 +53,8 @@ export function Toolbar() {
       <form onSubmit={onSubmit} className="flex-1 mx-2">
         <div className={`relative flex items-center h-9 rounded-xl transition-all duration-150 ${
           focused
-            ? 'bg-white border border-accent shadow-[0_0_0_3px_rgba(59,109,246,0.12)]'
-            : 'bg-white/70 border border-surface-300/60 hover:border-surface-400'
+            ? 'bg-surface-0 border border-accent shadow-[0_0_0_3px_rgba(59,109,246,0.12)]'
+            : 'bg-surface-0/70 border border-surface-300/60 hover:border-surface-400'
         }`}>
           {/* Security indicator */}
           <div className="pl-3 pr-2 flex items-center shrink-0">
