@@ -28,6 +28,31 @@ app.whenReady().then(async () => {
     '(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 TonBrowser/0.1'
   )
 
+  // CSP: strict in production, permissive in dev (Vite needs inline scripts for HMR).
+  // Applied to the chrome renderer only, not to browser content views (those load
+  // arbitrary web pages and must not be constrained by our CSP).
+  const isDev = !!process.env.ELECTRON_RENDERER_URL
+  session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+    // Only apply CSP to the chrome renderer (localhost / file://), not to web content.
+    const isChrome = details.resourceType === 'mainFrame' && (
+      details.url.startsWith('http://localhost') ||
+      details.url.startsWith('file://')
+    )
+    if (!isChrome) {
+      callback({})
+      return
+    }
+    const policy = isDev
+      ? "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' http://localhost:* ws://localhost:* http://localhost:11434 https:;"
+      : "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' http://localhost:11434 https:;"
+    callback({
+      responseHeaders: {
+        ...details.responseHeaders,
+        'Content-Security-Policy': [policy]
+      }
+    })
+  })
+
   await initStore()
   registerIpcHandlers()
 
