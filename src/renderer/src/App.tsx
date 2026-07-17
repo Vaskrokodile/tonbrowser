@@ -144,7 +144,7 @@ export default function App() {
           {isNewTab ? <NewTabPage /> : null}
         </div>
 
-        {sidebarOpen && !isNewTab && <AISidebar width={sidebarWidth} />}
+        {sidebarOpen && <AISidebar width={sidebarWidth} />}
       </div>
 
       {paletteOpen && <CommandPalette />}

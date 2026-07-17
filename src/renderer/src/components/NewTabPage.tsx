@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useBrowser } from '../store/browser'
 
-// Cycling search queries for the animated sidebar.
+// Cycling search queries for the animated search display.
 const CYCLE_QUERIES = [
   'how to build a browser',
   'best AI models 2025',
@@ -21,7 +21,7 @@ export function NewTabPage() {
   const [isTyping, setIsTyping] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  // Cycling animated search in the sidebar.
+  // Cycling animated search.
   const [cycleIndex, setCycleIndex] = useState(0)
   const [typedText, setTypedText] = useState('')
   const [fadeKey, setFadeKey] = useState(0)
@@ -58,19 +58,19 @@ export function NewTabPage() {
   }
 
   return (
-    <div className="flex h-full w-full bg-surface-100">
-      {/* Main area: title + search bar */}
-      <div className="flex-1 flex flex-col items-center justify-center px-8 relative overflow-hidden">
-        {/* Ambient pixel grid background */}
-        <PixelGridBackground />
+    <div className="flex h-full w-full bg-surface-100 relative overflow-hidden">
+      {/* Ambient pixel grid background */}
+      <PixelGridBackground />
 
+      {/* Main content */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-8">
         {/* TON BROWSER pixel art title */}
-        <div className="relative z-10 mb-10 scanline">
+        <div className="mb-10 scanline">
           <PixelArtTitle />
         </div>
 
         {/* Search bar */}
-        <form onSubmit={onSubmit} className="relative z-10 w-full max-w-[560px]">
+        <form onSubmit={onSubmit} className="w-full max-w-[560px]">
           <div className={`flex items-center h-14 rounded-2xl transition-all duration-200 ${
             isTyping
               ? 'bg-surface-0 border-2 border-accent shadow-[0_0_0_4px_rgb(var(--c-accent-ring)/0.15)]'
@@ -117,8 +117,15 @@ export function NewTabPage() {
           </div>
         </form>
 
+        {/* Animated cycling search — hides when typing */}
+        {!isTyping && (
+          <div className="mt-6 w-full max-w-[560px]">
+            <AnimatedSearchBox typedText={typedText} fadeKey={fadeKey} onPick={navigate} />
+          </div>
+        )}
+
         {/* Quick links */}
-        <div className="relative z-10 mt-8 flex gap-3">
+        <div className="mt-8 flex gap-3">
           {[
             { label: 'DuckDuckGo', url: 'https://duckduckgo.com', color: 'bg-success' },
             { label: 'GitHub', url: 'https://github.com', color: 'bg-accent' },
@@ -138,17 +145,64 @@ export function NewTabPage() {
           ))}
         </div>
       </div>
+    </div>
+  )
+}
 
-      {/* Animated search sidebar */}
-      {!isTyping && <AnimatedSearchSidebar typedText={typedText} fadeKey={fadeKey} onPick={navigate} />}
+/* ---- Animated cycling search box (below the search bar) ---- */
+function AnimatedSearchBox({
+  typedText,
+  fadeKey,
+  onPick
+}: {
+  typedText: string
+  fadeKey: number
+  onPick: (q: string) => void
+}) {
+  const activeIdx = fadeKey % CYCLE_QUERIES.length
+
+  return (
+    <div className="flex flex-col gap-2">
+      {/* Live typing display */}
+      <div key={fadeKey} className="slide-in-left flex items-center gap-3 rounded-xl bg-surface-0/80 border border-surface-300/40 px-4 py-3 shadow-raised">
+        <span className="h-2 w-2 rounded-full bg-success animate-pulse shrink-0" />
+        <span className="text-[10px] text-ink-500 font-medium uppercase tracking-wider shrink-0">Searching</span>
+        <span className="text-sm text-ink-800 font-mono truncate">
+          {typedText}
+          <span className="cursor-blink text-accent">▊</span>
+        </span>
+      </div>
+
+      {/* Suggestion chips — horizontally scrollable */}
+      <div className="flex gap-2 flex-wrap">
+        {CYCLE_QUERIES.map((q, i) => {
+          const isActive = i === activeIdx
+          return (
+            <button
+              key={i}
+              onClick={() => onPick(q)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-all ${
+                isActive
+                  ? 'bg-accent-soft text-accent border border-accent/30'
+                  : 'text-ink-600 hover:bg-surface-300/40 hover:text-ink-900 border border-transparent'
+              }`}
+            >
+              <svg width="11" height="11" viewBox="0 0 14 14" fill="none" className="shrink-0">
+                <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.3" />
+                <path d="M9.5 9.5L12 12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
+              <span className="truncate max-w-[180px]">{q}</span>
+              {isActive && <span className="text-accent font-semibold">●</span>}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
 
 /* ---- TON BROWSER pixel art title ---- */
 function PixelArtTitle() {
-  // Each letter is rendered as a grid of pixel blocks.
-  // We use a simple 5x5 pixel font for "TON" and "BROWSER".
   const line1 = 'TON'
   const line2 = 'BROWSER'
 
@@ -220,75 +274,6 @@ function PixelLetter({ char, size, color, delay }: { char: string; size: number;
           ))}
         </div>
       ))}
-    </div>
-  )
-}
-
-/* ---- Animated search sidebar ---- */
-function AnimatedSearchSidebar({
-  typedText,
-  fadeKey,
-  onPick
-}: {
-  typedText: string
-  fadeKey: number
-  onPick: (q: string) => void
-}) {
-  const currentQuery = CYCLE_QUERIES[(fadeKey) % CYCLE_QUERIES.length]
-
-  return (
-    <div className="w-[300px] shrink-0 border-l border-surface-300/40 bg-surface-200/40 flex flex-col p-4 gap-3 overflow-hidden">
-      <div className="flex items-center gap-2 text-xs text-ink-500 font-semibold uppercase tracking-wider">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M9.5 9.5L12 12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-        Live Searches
-      </div>
-
-      {/* Animated typing display */}
-      <div key={fadeKey} className="slide-in-left rounded-xl bg-surface-0/80 border border-surface-300/40 px-4 py-3 shadow-raised">
-        <div className="flex items-center gap-2 mb-1">
-          <span className="h-2 w-2 rounded-full bg-success animate-pulse" />
-          <span className="text-[10px] text-ink-500 font-medium uppercase tracking-wider">Searching</span>
-        </div>
-        <div className="text-sm text-ink-800 font-mono">
-          {typedText}
-          <span className="cursor-blink text-accent">▊</span>
-        </div>
-      </div>
-
-      {/* Suggestion list — shows the current cycling query as a clickable item */}
-      <div className="flex flex-col gap-1.5">
-        {CYCLE_QUERIES.map((q, i) => {
-          const isActive = i === (fadeKey % CYCLE_QUERIES.length)
-          return (
-            <button
-              key={i}
-              onClick={() => onPick(q)}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-sm transition-all ${
-                isActive
-                  ? 'bg-accent-soft text-accent border border-accent/30'
-                  : 'text-ink-600 hover:bg-surface-300/40 hover:text-ink-900'
-              }`}
-            >
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" className="shrink-0">
-                <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.3" />
-                <path d="M9.5 9.5L12 12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-              </svg>
-              <span className="truncate">{q}</span>
-              {isActive && (
-                <span className="ml-auto text-[10px] text-accent font-semibold uppercase">live</span>
-              )}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Footer hint */}
-      <div className="mt-auto text-center text-[11px] text-ink-400">
-        Start typing to hide this panel
-      </div>
     </div>
   )
 }
