@@ -9,6 +9,7 @@ import { SettingsModal } from './components/SettingsModal'
 import { AgentConfirmDialog } from './components/AgentConfirmDialog'
 import { WindowControls } from './components/WindowControls'
 import { ActionButton } from './components/ActionButton'
+import { NewTabPage } from './components/NewTabPage'
 
 export default function App() {
   const isMac = typeof window !== 'undefined' && window.ton?.platform === 'darwin'
@@ -19,6 +20,10 @@ export default function App() {
   const paletteOpen = useBrowser((s) => s.paletteOpen)
   const settingsOpen = useBrowser((s) => s.settingsOpen)
   const pendingConfirm = useAI((s) => s.pendingConfirm)
+  const tabs = useBrowser((s) => s.tabs)
+  const activeId = useBrowser((s) => s.activeId)
+  const activeTab = tabs.find((t) => t.id === activeId)
+  const isNewTab = !activeTab || activeTab.url === 'about:blank'
 
   const contentRef = useRef<HTMLDivElement>(null)
 
@@ -58,12 +63,14 @@ export default function App() {
   }, [])
 
   // Measure content area and report bounds to main (positions the WebContentsView).
-  // When a modal is open, collapse the content view to 0x0 so it doesn't
-  // cover the modal (WebContentsView always renders on top of the parent).
+  // When a modal is open OR we're on the new tab page, collapse the content
+  // view to 0x0 so it doesn't cover the React UI (WebContentsView always
+  // renders on top of the parent).
   const modalOpen = paletteOpen || settingsOpen || !!pendingConfirm
+  const hideContentView = modalOpen || isNewTab
   useLayoutEffect(() => {
     const report = () => {
-      if (modalOpen) {
+      if (hideContentView) {
         window.ton.layout.setBounds({ x: 0, y: 0, width: 0, height: 0 })
         return
       }
@@ -85,7 +92,7 @@ export default function App() {
       ro.disconnect()
       window.removeEventListener('resize', report)
     }
-  }, [sidebarOpen, sidebarWidth, modalOpen])
+  }, [sidebarOpen, sidebarWidth, hideContentView])
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-surface-100">
@@ -134,21 +141,10 @@ export default function App() {
 
       <div className="flex flex-1 min-h-0">
         <div ref={contentRef} className="flex-1 min-w-0 bg-surface-100 relative">
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="text-center">
-              <div className="h-14 w-14 rounded-2xl glass mx-auto mb-3 flex items-center justify-center">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" className="text-ink-400" />
-                  <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="text-ink-400" />
-                </svg>
-              </div>
-              <div className="text-ink-500 text-sm font-medium">Type a URL or search above</div>
-              <div className="text-ink-400 text-xs mt-1">Press Ctrl+K for the AI command palette</div>
-            </div>
-          </div>
+          {isNewTab ? <NewTabPage /> : null}
         </div>
 
-        {sidebarOpen && <AISidebar width={sidebarWidth} />}
+        {sidebarOpen && !isNewTab && <AISidebar width={sidebarWidth} />}
       </div>
 
       {paletteOpen && <CommandPalette />}

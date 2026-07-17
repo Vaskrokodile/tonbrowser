@@ -261,3 +261,85 @@
     display: none;
   }
 }
+
+/* ---- New Tab Page: pixel art + animations ---- */
+
+/* Pixel font using monospace + image-rendering for crisp scaling */
+.pixel-font {
+  font-family: 'Courier New', monospace;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  image-rendering: pixelated;
+}
+
+/* Pixel art glow pulse for the TON BROWSER title */
+@keyframes pixel-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 0 rgb(var(--c-accent)),
+      4px 4px 0 rgba(0, 0, 0, 0.3);
+    transform: translateY(0);
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgb(var(--c-accent) / 0.6),
+      4px 4px 0 rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+  }
+}
+.pixel-pulse {
+  animation: pixel-pulse 2s ease-in-out infinite;
+}
+
+/* Pixel block bounce — for the decorative pixels around the title */
+@keyframes pixel-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-6px); opacity: 0.5; }
+}
+
+/* Typing cursor blink for the animated search sidebar */
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Slide in for search suggestion items */
+@keyframes slide-in-left {
+  from { transform: translateX(-12px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.slide-in-left {
+  animation: slide-in-left 0.4s ease-out;
+}
+
+/* Fade out */
+@keyframes fade-out-left {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-20px); opacity: 0; }
+}
+.fade-out-left {
+  animation: fade-out-left 0.3s ease-in forwards;
+}
+
+/* Scanline effect for the pixel art container */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(var(--c-accent) / 0.06) 50%,
+    transparent 100%
+  );
+  height: 4px;
+  animation: scanline 3s linear infinite;
+  pointer-events: none;
+}
