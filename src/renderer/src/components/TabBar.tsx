@@ -8,7 +8,10 @@ export function TabBar() {
   const newTab = useBrowser((s) => s.newTab)
 
   return (
-    <div className="flex items-center gap-1 flex-1 min-w-0 h-full px-1 overflow-x-auto scrollbar-none">
+    <div
+      className="flex items-center gap-1 flex-1 min-w-0 h-full px-1 overflow-x-auto scrollbar-none"
+      style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+    >
       {tabs.map((tab) => {
         const isActive = tab.id === activeId
         return (

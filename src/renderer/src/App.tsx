@@ -58,8 +58,15 @@ export default function App() {
   }, [])
 
   // Measure content area and report bounds to main (positions the WebContentsView).
+  // When a modal is open, collapse the content view to 0x0 so it doesn't
+  // cover the modal (WebContentsView always renders on top of the parent).
+  const modalOpen = paletteOpen || settingsOpen || !!pendingConfirm
   useLayoutEffect(() => {
     const report = () => {
+      if (modalOpen) {
+        window.ton.layout.setBounds({ x: 0, y: 0, width: 0, height: 0 })
+        return
+      }
       const el = contentRef.current
       if (!el) return
       const r = el.getBoundingClientRect()
@@ -78,7 +85,7 @@ export default function App() {
       ro.disconnect()
       window.removeEventListener('resize', report)
     }
-  }, [sidebarOpen, sidebarWidth])
+  }, [sidebarOpen, sidebarWidth, modalOpen])
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-surface-100">
