@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply bg-surface-100 text-ink-800 font-sans antialiased;
+    user-select: none;
+    overflow: hidden;
+    /* Subtle ambient gradient — the "light" behind the glass. */
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 0%, rgba(59, 109, 246, 0.06), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(59, 109, 246, 0.04), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.12);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.20);
+    background-clip: padding-box;
+  }
+}
+
+@layer components {
+  /* Liquid glass surface — the core building block.
+     White, translucent, layered inner-highlight + soft outer shadow. */
+  .glass {
+    @apply bg-white/70 backdrop-blur-glass border border-white/60;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+  }
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-glass border border-surface-300/60;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 1px 3px rgba(15,23,42,0.05), 0 12px 32px rgba(15,23,42,0.07);
+  }
+  .glass-recessed {
+    @apply bg-surface-200/60 border border-surface-300/50;
+    box-shadow: inset 0 1px 2px rgba(15,23,42,0.05);
+  }
+
+  /* Buttons — tactile, layered, with inner highlight for "glass" feel. */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center h-8 w-8 rounded-lg text-ink-500
+           transition-all duration-150;
+  }
+  .btn-ghost:hover {
+    @apply text-ink-800 bg-surface-300/50;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 1px 2px rgba(15,23,42,0.06);
+  }
+  .btn-ghost:active {
+    @apply bg-surface-400/50;
+    transform: scale(0.96);
+  }
+  .btn-ghost:disabled {
+    @apply text-ink-300 cursor-default;
+    box-shadow: none;
+  }
+  .btn-ghost:disabled:hover {
+    @apply bg-transparent text-ink-300;
+    box-shadow: none;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center px-4 h-9 rounded-lg
+           bg-accent text-white text-sm font-medium
+           transition-all duration-150;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 1px 2px rgba(59,109,246,0.3), 0 4px 12px rgba(59,109,246,0.2);
+  }
+  .btn-accent:hover {
+    @apply bg-accent-hover;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 2px 4px rgba(59,109,246,0.35), 0 6px 16px rgba(59,109,246,0.25);
+  }
+  .btn-accent:active { transform: scale(0.97); }
+  .btn-accent:disabled {
+    @apply bg-surface-400 text-ink-400 cursor-not-allowed;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 h-9 rounded-lg
+           bg-white text-ink-700 text-sm font-medium border border-surface-300
+           transition-all duration-150;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 1px 2px rgba(15,23,42,0.06);
+  }
+  .btn-secondary:hover {
+    @apply bg-surface-50 border-surface-400 text-ink-900;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 2px 6px rgba(15,23,42,0.08);
+  }
+  .btn-secondary:active { transform: scale(0.97); }
+
+  /* Inputs — glass with focus ring. */
+  .input-base {
+    @apply bg-white/80 border border-surface-300 rounded-lg px-3 py-2
+           text-sm text-ink-900 placeholder:text-ink-400
+           transition-all duration-150;
+    box-shadow: inset 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .input-base:focus {
+    @apply border-accent bg-white outline-none;
+    box-shadow: 0 0 0 3px rgba(59, 109, 246, 0.15), inset 0 1px 2px rgba(15,23,42,0.03);
+  }
+
+  /* Pill / chip — for status badges, tags. */
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium;
+  }
+}
