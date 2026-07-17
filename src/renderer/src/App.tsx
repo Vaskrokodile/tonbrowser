@@ -98,7 +98,7 @@ export default function App() {
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-surface-100">
       {/* Unified top bar: drag region + tabs + actions + window controls */}
       <div
-        className="flex items-center h-11 px-2 gap-1 glass border-b border-surface-300/60 select-none shrink-0"
+        className="flex items-center h-11 px-2 gap-1 glass border-b border-white/10 select-none shrink-0"
         style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
       >
         {/* macOS traffic lights get space; on Windows/Linux we show custom controls on the right. */}
@@ -150,7 +150,7 @@ export default function App() {
         onClick={() => useBrowser.getState().openSettings(true)}
         title="Settings"
         aria-label="Settings"
-        className="fixed bottom-4 left-4 z-50 h-10 w-10 rounded-xl glass border border-surface-300/60 flex items-center justify-center text-ink-600 hover:text-ink-900 hover:border-surface-400/80 shadow-raised transition-all"
+        className="fixed bottom-4 left-4 z-50 h-10 w-10 rounded-xl glass border border-white/15 flex items-center justify-center text-ink-600 hover:text-ink-900 hover:border-white/25 shadow-raised transition-all"
       >
         <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
           <circle cx="8" cy="8" r="2" stroke="currentColor" strokeWidth="1.5" />

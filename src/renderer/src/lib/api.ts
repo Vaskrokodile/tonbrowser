@@ -62,6 +62,8 @@ export interface TonApi {
     download: () => Promise<import('@shared/types').BonsaiStatus>
     load: () => Promise<import('@shared/types').BonsaiStatus>
     unload: () => Promise<import('@shared/types').BonsaiStatus>
+    pickDownloadDir: () => Promise<string | null>
+    getDownloadDir: () => Promise<string>
     onStatusChange: (cb: (status: import('@shared/types').BonsaiStatus) => void) => () => void
   }
 }

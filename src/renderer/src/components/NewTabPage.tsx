@@ -73,8 +73,8 @@ export function NewTabPage() {
         <form onSubmit={onSubmit} className="w-full max-w-[560px]">
           <div className={`flex items-center h-14 rounded-2xl transition-all duration-200 ${
             isTyping
-              ? 'bg-surface-0 border-2 border-accent shadow-[0_0_0_4px_rgb(var(--c-accent-ring)/0.15)]'
-              : 'bg-surface-0/80 border-2 border-surface-300/60 hover:border-surface-400/80 shadow-raised'
+              ? 'bg-white/10 border-2 border-accent shadow-[0_0_0_4px_rgb(var(--c-accent-ring)/0.15)]'
+              : 'bg-white/8 border-2 border-white/10 hover:border-white/20 shadow-raised backdrop-blur-xl'
           }`}>
             {/* Search icon */}
             <div className="pl-5 pr-3 shrink-0">
@@ -110,7 +110,7 @@ export function NewTabPage() {
             )}
             <button
               type="submit"
-              className="mr-2 h-10 px-5 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent-hover transition-all shadow-button shrink-0"
+              className="mr-2 h-10 px-5 rounded-xl bg-gradient-to-br from-accent-hover to-accent text-white text-sm font-medium hover:from-accent-hover hover:to-accent transition-all shadow-button shrink-0 border border-accent/60"
             >
               Search
             </button>
@@ -137,7 +137,7 @@ export function NewTabPage() {
               onClick={() => navigate(link.url)}
               className="flex flex-col items-center gap-2 group"
             >
-              <div className={`h-12 w-12 rounded-xl ${link.color} flex items-center justify-center text-white font-bold text-lg shadow-raised group-hover:scale-110 transition-transform`}>
+              <div className={`h-12 w-12 rounded-xl ${link.color} flex items-center justify-center text-white font-bold text-lg shadow-raised group-hover:scale-110 transition-transform border border-white/20`}>
                 {link.label[0]}
               </div>
               <span className="text-xs text-ink-600 group-hover:text-ink-900 transition-colors">{link.label}</span>
@@ -164,7 +164,7 @@ function AnimatedSearchBox({
   return (
     <div className="flex flex-col gap-2">
       {/* Live typing display */}
-      <div key={fadeKey} className="slide-in-left flex items-center gap-3 rounded-xl bg-surface-0/80 border border-surface-300/40 px-4 py-3 shadow-raised">
+      <div key={fadeKey} className="slide-in-left flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-4 py-3 shadow-raised backdrop-blur-sm">
         <span className="h-2 w-2 rounded-full bg-success animate-pulse shrink-0" />
         <span className="text-[10px] text-ink-500 font-medium uppercase tracking-wider shrink-0">Searching</span>
         <span className="text-sm text-ink-800 font-mono truncate">
@@ -184,7 +184,7 @@ function AnimatedSearchBox({
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-all ${
                 isActive
                   ? 'bg-accent-soft text-accent border border-accent/30'
-                  : 'text-ink-600 hover:bg-surface-300/40 hover:text-ink-900 border border-transparent'
+                  : 'text-ink-600 hover:bg-white/10 hover:text-ink-900 border border-transparent'
               }`}
             >
               <svg width="11" height="11" viewBox="0 0 14 14" fill="none" className="shrink-0">

@@ -110,6 +110,8 @@ const api = {
     download: () => ipcRenderer.invoke(IPC.BONSAI_DOWNLOAD),
     load: () => ipcRenderer.invoke(IPC.BONSAI_LOAD),
     unload: () => ipcRenderer.invoke(IPC.BONSAI_UNLOAD),
+    pickDownloadDir: () => ipcRenderer.invoke(IPC.BONSAI_SET_DOWNLOAD_DIR),
+    getDownloadDir: () => ipcRenderer.invoke(IPC.BONSAI_GET_DOWNLOAD_DIR),
     onStatusChange: (cb: (status: import('@shared/types').BonsaiStatus) => void) => {
       const h = (_e: unknown, status: import('@shared/types').BonsaiStatus) => cb(status)
       ipcRenderer.on(IPC.BONSAI_ON_STATUS_CHANGE, h)

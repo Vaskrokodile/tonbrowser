@@ -13,7 +13,7 @@ export function WindowControls() {
     <div className="flex items-center gap-0.5 ml-1 -mr-1">
       <button
         onClick={() => window.ton.window.minimize()}
-        className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-800 hover:bg-surface-300/50 transition-all"
+        className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-800 hover:bg-white/10 transition-all"
         aria-label="Minimize"
         title="Minimize"
       >
@@ -23,7 +23,7 @@ export function WindowControls() {
       </button>
       <button
         onClick={() => window.ton.window.maximize()}
-        className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-800 hover:bg-surface-300/50 transition-all"
+        className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-800 hover:bg-white/10 transition-all"
         aria-label={maximized ? 'Restore' : 'Maximize'}
         title={maximized ? 'Restore' : 'Maximize'}
       >

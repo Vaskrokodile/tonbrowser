@@ -20,8 +20,8 @@ export function TabBar() {
             onClick={() => setActive(tab.id)}
             className={`group flex items-center gap-2 h-8 pl-2.5 pr-1.5 rounded-lg cursor-pointer min-w-[140px] max-w-[220px] transition-all duration-150 shrink-0 ${
               isActive
-                ? 'bg-surface-0 text-ink-900 shadow-raised'
-                : 'text-ink-600 hover:bg-surface-300/40 hover:text-ink-800'
+                ? 'bg-white/10 text-ink-900 border border-white/15 shadow-button'
+                : 'text-ink-600 hover:bg-white/5 hover:text-ink-800 border border-transparent'
             }`}
           >
             {tab.isLoading ? (
@@ -43,8 +43,8 @@ export function TabBar() {
               }}
               className={`h-5 w-5 rounded-md flex items-center justify-center transition-all shrink-0 ${
                 isActive
-                  ? 'opacity-60 hover:opacity-100 hover:bg-surface-300 text-ink-500 hover:text-ink-800'
-                  : 'opacity-0 group-hover:opacity-60 hover:!opacity-100 hover:bg-surface-300 text-ink-500 hover:text-ink-800'
+                  ? 'opacity-60 hover:opacity-100 hover:bg-white/10 text-ink-500 hover:text-ink-800'
+                  : 'opacity-0 group-hover:opacity-60 hover:!opacity-100 hover:bg-white/10 text-ink-500 hover:text-ink-800'
               }`}
               aria-label="Close tab"
             >
@@ -57,7 +57,7 @@ export function TabBar() {
       })}
       <button
         onClick={() => newTab('about:blank')}
-        className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-800 hover:bg-surface-300/50 transition-all shrink-0"
+        className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-800 hover:bg-white/10 transition-all shrink-0"
         aria-label="New tab"
         title="New tab (Ctrl+T)"
       >

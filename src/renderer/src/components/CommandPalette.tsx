@@ -65,7 +65,7 @@ export function CommandPalette() {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search input */}
-        <div className="flex items-center px-4 h-14 border-b border-surface-300/40">
+        <div className="flex items-center px-4 h-14 border-b border-white/10">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" className="text-ink-400 shrink-0">
             <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.6" />
             <path d="M12 12L15.5 15.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -83,7 +83,7 @@ export function CommandPalette() {
             placeholder="Type a command or ask the AI…"
             className="flex-1 bg-transparent px-3 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
           />
-          <kbd className="text-[10px] text-ink-400 bg-surface-200 border border-surface-300 rounded px-1.5 py-0.5 font-mono">ESC</kbd>
+          <kbd className="text-[10px] text-ink-400 bg-white/10 border border-white/15 rounded px-1.5 py-0.5 font-mono">ESC</kbd>
         </div>
 
         {/* Results */}
@@ -101,7 +101,7 @@ export function CommandPalette() {
                     onMouseEnter={() => setSelected(idx)}
                     onClick={() => cmd.run()}
                     className={`w-full flex items-center justify-between px-4 h-10 text-sm transition-all ${
-                      isSel ? 'bg-accent-soft text-accent' : 'text-ink-700 hover:bg-surface-200/60'
+                      isSel ? 'bg-accent-soft text-accent' : 'text-ink-700 hover:bg-white/5'
                     }`}
                   >
                     <span className="font-medium">{cmd.label}</span>

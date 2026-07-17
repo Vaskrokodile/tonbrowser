@@ -51,7 +51,7 @@ export function AISidebar({ width }: Props) {
 
   return (
     <div
-      className="relative flex flex-col shrink-0 glass-panel border-l border-surface-300/30"
+      className="relative flex flex-col shrink-0 glass-panel border-l border-white/10"
       style={{ width }}
     >
       {/* Resize handle */}
@@ -61,7 +61,7 @@ export function AISidebar({ width }: Props) {
       />
 
       {/* Header with mode switcher + close button */}
-      <div className="flex items-center gap-1 px-3 h-12 border-b border-surface-300/30 shrink-0">
+      <div className="flex items-center gap-1 px-3 h-12 border-b border-white/10 shrink-0">
         <div className="flex items-center gap-1.5 mr-2">
           <div className="h-6 w-6 rounded-lg bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -85,7 +85,7 @@ export function AISidebar({ width }: Props) {
         )}
         <button
           onClick={() => useBrowser.getState().toggleSidebar()}
-          className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-surface-300/50 transition-all shrink-0"
+          className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-white/10 transition-all shrink-0"
           aria-label="Close sidebar"
           title="Close sidebar (Ctrl+B)"
         >
@@ -104,11 +104,11 @@ export function AISidebar({ width }: Props) {
             ))}
           </div>
 
-          <div className="px-3 py-3 border-t border-surface-300/40 shrink-0 space-y-2">
+          <div className="px-3 py-3 border-t border-white/10 shrink-0 space-y-2">
             <div className="flex items-center justify-between">
               <button
                 onClick={clearChat}
-                className="text-[11px] text-ink-400 hover:text-ink-700 transition-colors px-1.5 py-0.5 rounded hover:bg-surface-300/40"
+                className="text-[11px] text-ink-400 hover:text-ink-700 transition-colors px-1.5 py-0.5 rounded hover:bg-white/10"
               >
                 Clear
               </button>
@@ -128,7 +128,7 @@ export function AISidebar({ width }: Props) {
             {!activeRun && <EmptyState mode="agent" />}
             {activeRun && (
               <>
-                <div className="rounded-xl border border-surface-300/70 bg-surface-0/80 px-3.5 py-3 shadow-raised">
+                <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 shadow-raised">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold">Goal</span>
                     <StatusBadge status={activeRun.status} />
@@ -143,11 +143,11 @@ export function AISidebar({ width }: Props) {
             )}
           </div>
 
-          <div className="px-3 py-3 border-t border-surface-300/40 shrink-0">
+          <div className="px-3 py-3 border-t border-white/10 shrink-0">
             {agentRunning ? (
               <button
                 onClick={cancelAgent}
-                className="w-full h-10 rounded-xl bg-surface-0 border border-surface-300 hover:border-danger/40 hover:text-danger text-sm text-ink-700 font-medium transition-all shadow-button"
+                className="w-full h-10 rounded-xl bg-white/5 border border-white/10 hover:border-danger/40 hover:text-danger text-sm text-ink-700 font-medium transition-all shadow-button"
               >
                 Stop agent
               </button>
@@ -175,8 +175,8 @@ function ModeButton({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       className={`px-3 h-7 rounded-lg text-xs font-medium transition-all duration-150 ${
         active
-          ? 'bg-surface-0 text-ink-900 shadow-button border border-surface-300/60'
-          : 'text-ink-500 hover:text-ink-800 hover:bg-surface-300/40'
+          ? 'bg-white/10 text-ink-900 shadow-button border border-white/15'
+          : 'text-ink-500 hover:text-ink-800 hover:bg-white/5'
       }`}
     >
       {children}
@@ -219,8 +219,8 @@ function Message({ role, content, streaming }: { role: 'user' | 'assistant'; con
       <div
         className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words ${
           isUser
-            ? 'bg-accent text-white rounded-br-md shadow-button'
-            : 'bg-surface-0/80 text-ink-800 border border-surface-300/40 rounded-bl-md shadow-raised'
+            ? 'bg-gradient-to-br from-accent-hover to-accent text-white rounded-br-md shadow-button'
+            : 'bg-white/8 text-ink-800 border border-white/10 rounded-bl-md shadow-raised backdrop-blur-sm'
         }`}
       >
         {content || (streaming ? <span className="text-ink-400">…</span> : '')}
@@ -242,7 +242,7 @@ function StepCard({ step }: { step: import('@shared/types').AgentStep }) {
   const meta = statusMeta[step.status] ?? statusMeta.pending
 
   return (
-    <div className="rounded-xl border border-surface-300/60 bg-surface-0/70 px-3.5 py-2.5 shadow-raised animate-slide-in-right">
+    <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 shadow-raised animate-slide-in-right">
       {step.thought && (
         <div className="text-xs text-ink-600 mb-2 leading-relaxed italic">{step.thought}</div>
       )}
@@ -304,7 +304,7 @@ function ChatInput({
 
   return (
     <div className={`flex items-end gap-2 rounded-xl p-2 transition-all duration-150 ${
-      disabled ? 'bg-surface-200/50' : 'bg-surface-0/80 border border-surface-300 shadow-inner'
+      disabled ? 'bg-white/5' : 'bg-white/8 border border-white/10 shadow-inner'
     } focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgb(var(--c-accent-ring)/0.18)]`}>
       <textarea
         ref={ref}
@@ -325,11 +325,7 @@ function ChatInput({
       <button
         onClick={onSend}
         disabled={disabled || !value.trim()}
-        className={`h-8 w-8 rounded-lg flex items-center justify-center transition-all shrink-0 ${
-          accentSend
-            ? 'bg-accent text-white hover:bg-accent-hover shadow-button disabled:bg-surface-400 disabled:text-ink-400'
-            : 'bg-accent text-white hover:bg-accent-hover shadow-button disabled:bg-surface-400 disabled:text-ink-400'
-        } disabled:shadow-none`}
+        className="h-8 w-8 rounded-lg flex items-center justify-center transition-all shrink-0 bg-gradient-to-br from-accent-hover to-accent text-white hover:from-accent-hover hover:to-accent shadow-button disabled:bg-surface-400 disabled:text-ink-400 disabled:shadow-none"
         aria-label="Send"
       >
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none">

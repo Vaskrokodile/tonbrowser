@@ -20,10 +20,12 @@ export function SettingsModal() {
   const [apiKey, setApiKey] = useState('')
   const [saved, setSaved] = useState(false)
   const [bonsai, setBonsai] = useState<BonsaiStatus>({ state: 'not-downloaded', progress: 0, error: null, serverPort: null })
+  const [downloadDir, setDownloadDir] = useState('')
 
   useEffect(() => {
     window.ton.settings.get().then((s) => setSettings(s as SettingsShape))
     window.ton.bonsai.status().then(setBonsai)
+    window.ton.bonsai.getDownloadDir().then(setDownloadDir)
     const unsub = window.ton.bonsai.onStatusChange(setBonsai)
     return unsub
   }, [])
@@ -83,19 +85,24 @@ export function SettingsModal() {
 
   const closeBtn = () => close(false)
 
+  const pickDir = async () => {
+    const dir = await window.ton.bonsai.pickDownloadDir()
+    if (dir) setDownloadDir(dir)
+  }
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay backdrop-blur-md animate-fade-in"
       onClick={closeBtn}
     >
       <div
-        className="w-[600px] max-w-[92vw] max-h-[84vh] overflow-y-auto glass-panel rounded-2xl animate-slide-up"
+        className="w-[620px] max-w-[92vw] max-h-[84vh] overflow-y-auto glass-panel rounded-2xl animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 h-16 border-b border-surface-300/30">
+        <div className="flex items-center justify-between px-6 h-16 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
+            <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <circle cx="8" cy="8" r="2" stroke="white" strokeWidth="1.5" />
                 <path d="M8 1V3M8 13V15M15 8H13M3 8H1M12.95 3.05L11.54 4.46M4.46 11.54L3.05 12.95M12.95 12.95L11.54 11.54M4.46 4.46L3.05 3.05" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
@@ -103,10 +110,9 @@ export function SettingsModal() {
             </div>
             <h2 className="text-base font-semibold text-ink-900">Settings</h2>
           </div>
-          {/* Big, obvious close button */}
           <button
             onClick={closeBtn}
-            className="h-9 w-9 rounded-xl flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-surface-300/50 transition-all border border-transparent hover:border-surface-300/60"
+            className="h-9 w-9 rounded-xl flex items-center justify-center text-ink-500 hover:text-ink-900 transition-all border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10"
             aria-label="Close settings"
             title="Close (Esc)"
           >
@@ -148,7 +154,11 @@ export function SettingsModal() {
           {/* Bonsai local model */}
           <section>
             <SectionLabel>Local Model — Bonsai 27B (1-bit)</SectionLabel>
-            <BonsaiModelSection status={bonsai} />
+            <BonsaiModelSection
+              status={bonsai}
+              downloadDir={downloadDir}
+              onPickDir={pickDir}
+            />
           </section>
 
           {/* Provider selection */}
@@ -247,7 +257,7 @@ export function SettingsModal() {
           </section>
 
           {/* Privacy note */}
-          <section className="rounded-xl border border-surface-300/40 bg-surface-200/30 px-4 py-3.5">
+          <section className="rounded-xl border border-white/10 bg-white/5 px-4 py-3.5">
             <div className="flex items-start gap-2.5">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-ink-500 shrink-0 mt-0.5">
                 <path d="M8 1L13 3V8C13 10.5 10.8 13 8 14C5.2 13 3 10.5 3 8V3L8 1Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
@@ -262,8 +272,8 @@ export function SettingsModal() {
           </section>
         </div>
 
-        {/* Footer with big clear buttons */}
-        <div className="flex items-center justify-end gap-3 px-6 h-16 border-t border-surface-300/30">
+        {/* Footer with liquid glass buttons */}
+        <div className="flex items-center justify-end gap-3 px-6 h-16 border-t border-white/10">
           {saved && (
             <span className="text-xs text-success mr-auto flex items-center gap-1.5 animate-fade-in">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -272,16 +282,10 @@ export function SettingsModal() {
               Saved
             </span>
           )}
-          <button
-            onClick={closeBtn}
-            className="h-9 px-5 rounded-xl text-sm font-medium bg-surface-0 text-ink-700 border border-surface-300 hover:border-surface-400 hover:text-ink-900 transition-all shadow-button"
-          >
+          <button onClick={closeBtn} className="btn-secondary h-9 px-5">
             Close
           </button>
-          <button
-            onClick={save}
-            className="h-9 px-5 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-all shadow-button"
-          >
+          <button onClick={save} className="btn-primary h-9 px-5">
             Save
           </button>
         </div>
@@ -303,7 +307,7 @@ function ThemeOption({ active, onClick, label, icon }: { active: boolean; onClic
       className={`h-12 rounded-xl text-sm font-medium transition-all border flex items-center justify-center gap-2.5 ${
         active
           ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_rgb(var(--c-accent-ring)/0.15)]'
-          : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
+          : 'bg-white/5 border-white/10 text-ink-600 hover:bg-white/10 hover:text-ink-900 hover:border-white/20'
       }`}
     >
       {icon}
@@ -319,7 +323,7 @@ function SelectCard({ active, onClick, children }: { active: boolean; onClick: (
       className={`h-11 rounded-xl text-sm font-medium capitalize transition-all border ${
         active
           ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_rgb(var(--c-accent-ring)/0.15)]'
-          : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
+          : 'bg-white/5 border-white/10 text-ink-600 hover:bg-white/10 hover:text-ink-900 hover:border-white/20'
       }`}
     >
       {children}
@@ -336,12 +340,20 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
-function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
+function BonsaiModelSection({
+  status,
+  downloadDir,
+  onPickDir
+}: {
+  status: BonsaiStatus
+  downloadDir: string
+  onPickDir: () => void
+}) {
   const { state, progress, error } = status
   const pct = Math.round(progress * 100)
 
   return (
-    <div className="rounded-xl border border-surface-300/40 bg-surface-200/30 overflow-hidden">
+    <div className="rounded-xl border border-white/10 bg-white/5 overflow-hidden">
       {/* Model info header */}
       <div className="flex items-center gap-3 px-4 py-3.5">
         <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shrink-0 shadow-button">
@@ -351,9 +363,23 @@ function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
         </div>
         <div className="flex-1 min-w-0">
           <div className="text-sm font-semibold text-ink-900">Bonsai 27B — 1-bit</div>
-          <div className="text-xs text-ink-500 mt-0.5">3.9 GB · Qwen3.6-27B · runs locally on your RTX 3060</div>
+          <div className="text-xs text-ink-500 mt-0.5">3.9 GB · Qwen3.6-27B · runs locally on your GPU</div>
         </div>
         <StateBadge state={state} />
+      </div>
+
+      {/* Download location picker */}
+      <div className="px-4 pb-3 flex items-center gap-2">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-ink-500 shrink-0">
+          <path d="M2 5C2 4.4 2.4 4 3 4H6L7.5 5.5H13C13.6 5.5 14 5.9 14 6.5V12C14 12.6 13.6 13 13 13H3C2.4 13 2 12.6 2 12V5Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+        </svg>
+        <span className="text-xs text-ink-500 truncate flex-1">{downloadDir || 'Default location'}</span>
+        <button
+          onClick={onPickDir}
+          className="btn-secondary h-7 px-3 text-xs"
+        >
+          Choose…
+        </button>
       </div>
 
       {/* Progress bar (downloading) */}
@@ -361,11 +387,11 @@ function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
         <div className="px-4 pb-3.5">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-xs text-ink-500">Downloading… {pct}%</span>
-            <span className="text-xs text-ink-400">~3.9 GB</span>
+            <span className="text-xs text-ink-400">~4.1 GB total</span>
           </div>
-          <div className="h-2 rounded-full bg-surface-300/40 overflow-hidden">
+          <div className="h-2 rounded-full bg-white/10 overflow-hidden">
             <div
-              className="h-full bg-accent rounded-full transition-all duration-300"
+              className="h-full bg-gradient-to-r from-accent to-accent-hover rounded-full transition-all duration-300"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -375,17 +401,14 @@ function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
       {/* Error */}
       {state === 'error' && error && (
         <div className="px-4 pb-3.5">
-          <div className="text-xs text-danger bg-danger/10 rounded-lg px-3 py-2">{error}</div>
+          <div className="text-xs text-danger bg-danger/10 rounded-lg px-3 py-2 border border-danger/20">{error}</div>
         </div>
       )}
 
       {/* Action buttons */}
       <div className="px-4 pb-3.5 flex items-center gap-2.5">
         {(state === 'not-downloaded' || state === 'error') && (
-          <button
-            onClick={() => window.ton.bonsai.download()}
-            className="h-9 px-4 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-all shadow-button"
-          >
+          <button onClick={() => window.ton.bonsai.download()} className="btn-primary h-9 px-4">
             Download Model
           </button>
         )}
@@ -394,10 +417,7 @@ function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
         )}
         {state === 'downloaded' && (
           <>
-            <button
-              onClick={() => window.ton.bonsai.load()}
-              className="h-9 px-4 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-all shadow-button"
-            >
+            <button onClick={() => window.ton.bonsai.load()} className="btn-primary h-9 px-4">
               Load & Start
             </button>
             <span className="text-xs text-ink-500">Model downloaded — click to load into VRAM</span>
@@ -416,10 +436,7 @@ function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
               Running on localhost:8080
             </span>
             <div className="flex-1" />
-            <button
-              onClick={() => window.ton.bonsai.unload()}
-              className="h-9 px-4 rounded-xl text-sm font-medium bg-surface-0 text-ink-700 border border-surface-300 hover:border-surface-400 hover:text-ink-900 transition-all shadow-button"
-            >
+            <button onClick={() => window.ton.bonsai.unload()} className="btn-secondary h-9 px-4">
               Unload
             </button>
           </>
@@ -430,8 +447,9 @@ function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
       {state === 'not-downloaded' && (
         <div className="px-4 pb-3.5 text-xs text-ink-500 leading-relaxed">
           Bonsai 27B is a 1-bit quantized model that runs entirely on your GPU.
-          It can power the AI sidebar (chat + agent mode) with no internet connection.
-          Download includes the llama.cpp binary (~250 MB) + CUDA DLLs (~370 MB) + model weights (~3.5 GB).
+          It powers the AI sidebar (chat + agent mode) with no internet connection.
+          Download includes llama.cpp binary (~250 MB) + CUDA DLLs (~370 MB) + model weights (~3.5 GB).
+          Use "Choose" to pick a drive with enough free space.
         </div>
       )}
     </div>
@@ -440,7 +458,7 @@ function BonsaiModelSection({ status }: { status: BonsaiStatus }) {
 
 function StateBadge({ state }: { state: string }) {
   const map: Record<string, { label: string; color: string }> = {
-    'not-downloaded': { label: 'Not installed', color: 'text-ink-500 bg-surface-300/40' },
+    'not-downloaded': { label: 'Not installed', color: 'text-ink-500 bg-white/10' },
     'downloading': { label: 'Downloading', color: 'text-accent bg-accent-soft' },
     'downloaded': { label: 'Ready to load', color: 'text-warn bg-warn/10' },
     'loading': { label: 'Loading', color: 'text-accent bg-accent-soft' },

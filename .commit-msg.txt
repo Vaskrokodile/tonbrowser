@@ -1,0 +1,19 @@
+Add drive picker for Bonsai download + liquid glass 3D dark theme redesign
+
+- Bonsai: user can now pick a custom download directory via native folder
+  picker (solves "not enough space" on C: drive). Choice persists in
+  bonsai-config.json and is re-checked on startup.
+- Theme: darker obsidian base (surface-100 now 12/14/20), pure-white ink-900,
+  wet specular top highlights on all glass surfaces, deeper bottom shadows
+  for real 3D depth. backdrop-filter blur+saturate on glass panels.
+- New button system: btn-primary (gradient accent), btn-glass (frosted white),
+  btn-secondary (translucent white). All use liquid glass with inset highlights.
+- Settings modal rewritten: visible button text, sectioned layout, theme
+  toggle, Bonsai card with state badge + download dir picker + progress bar.
+- All components (TabBar, Toolbar, AISidebar, CommandPalette, NewTabPage,
+  AgentConfirmDialog, WindowControls, ActionButton) migrated to white/10
+  translucent surfaces with border-white/10 borders.
+
+Generated with [Devin](https://devin.ai)
+
+Co-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>

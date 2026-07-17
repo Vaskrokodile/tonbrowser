@@ -35,7 +35,9 @@ import {
   downloadBonsai,
   loadBonsai,
   stopServer,
-  getBonsaiStatus
+  getBonsaiStatus,
+  pickBonsaiDownloadDir,
+  getBonsaiDownloadDir
 } from './ai/bonsai.js'
 
 export function registerIpcHandlers(): void {
@@ -141,4 +143,6 @@ export function registerIpcHandlers(): void {
   ipcMain.handle(IPC.BONSAI_DOWNLOAD, async () => { await downloadBonsai(); return getBonsaiStatus() })
   ipcMain.handle(IPC.BONSAI_LOAD, async () => { await loadBonsai(); return getBonsaiStatus() })
   ipcMain.handle(IPC.BONSAI_UNLOAD, () => { stopServer(); return getBonsaiStatus() })
+  ipcMain.handle(IPC.BONSAI_SET_DOWNLOAD_DIR, async () => { return pickBonsaiDownloadDir() })
+  ipcMain.handle(IPC.BONSAI_GET_DOWNLOAD_DIR, () => getBonsaiDownloadDir())
 }

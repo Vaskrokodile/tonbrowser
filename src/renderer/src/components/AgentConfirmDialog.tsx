@@ -24,14 +24,14 @@ export function AgentConfirmDialog() {
               <p className="text-xs text-ink-500 mt-0.5">Review before approving</p>
             </div>
           </div>
-          <div className="rounded-xl border border-surface-300/60 bg-surface-0/70 px-3.5 py-3">
+          <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-3">
             <div className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold mb-1">Action</div>
             <div className="text-sm text-ink-900 font-mono">{action.summary}</div>
           </div>
         </div>
-        <div className="flex items-center justify-end gap-2 px-5 h-16 border-t border-surface-300/40">
-          <button onClick={() => respond(false)} className="btn-secondary h-9">Reject</button>
-          <button onClick={() => respond(true)} className="btn-accent h-9">Approve</button>
+        <div className="flex items-center justify-end gap-2 px-5 h-16 border-t border-white/10">
+          <button onClick={() => respond(false)} className="btn-secondary h-9 px-5">Reject</button>
+          <button onClick={() => respond(true)} className="btn-primary h-9 px-5">Approve</button>
         </div>
       </div>
     </div>

@@ -33,7 +33,7 @@ export function Toolbar() {
   const isSecure = activeTab?.url.startsWith('https://')
 
   return (
-    <div className="flex items-center gap-1 h-11 px-3 glass border-b border-surface-300/60 shrink-0">
+    <div className="flex items-center gap-1 h-11 px-3 glass border-b border-white/10 shrink-0">
       <NavButton onClick={goBack} disabled={!activeTab?.canGoBack} label="Back">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
           <path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -53,8 +53,8 @@ export function Toolbar() {
       <form onSubmit={onSubmit} className="flex-1 mx-2">
         <div className={`relative flex items-center h-9 rounded-xl transition-all duration-150 ${
           focused
-            ? 'bg-surface-0 border border-accent shadow-[0_0_0_3px_rgb(var(--c-accent-ring)/0.18)]'
-            : 'bg-surface-200/60 border border-surface-300/40 hover:border-surface-400/60'
+            ? 'bg-white/10 border border-accent shadow-[0_0_0_3px_rgb(var(--c-accent-ring)/0.18)]'
+            : 'bg-white/5 border border-white/10 hover:border-white/20'
         }`}>
           {/* Security indicator */}
           <div className="pl-3 pr-2 flex items-center shrink-0">
@@ -118,7 +118,7 @@ function NavButton({ onClick, disabled, label, children }: { onClick: () => void
     <button
       onClick={onClick}
       disabled={disabled}
-      className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-600 hover:text-ink-900 hover:bg-surface-300/50 transition-all disabled:text-ink-400 disabled:hover:bg-transparent disabled:cursor-default"
+      className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-600 hover:text-ink-900 hover:bg-white/10 transition-all disabled:text-ink-400 disabled:hover:bg-transparent disabled:cursor-default"
       aria-label={label}
       title={label}
     >

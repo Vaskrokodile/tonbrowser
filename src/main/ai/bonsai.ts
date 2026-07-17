@@ -1,7 +1,7 @@
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, dialog } from 'electron'
 import { spawn, ChildProcess } from 'child_process'
-import { join, dirname } from 'path'
-import { mkdirSync, existsSync, createWriteStream, unlinkSync, readdirSync, statSync } from 'fs'
+import { join } from 'path'
+import { mkdirSync, existsSync, createWriteStream, unlinkSync, writeFileSync, readFileSync } from 'fs'
 import { pipeline } from 'stream/promises'
 import { Readable } from 'stream'
 import { IPC } from '@shared/types'
@@ -27,8 +27,28 @@ let serverProcess: ChildProcess | null = null
 let downloadAbort: AbortController | null = null
 
 // ---- Paths ----
+// Download directory can be customized by the user (default: userData/bonsai)
+let customDownloadDir: string | null = null
+
+function getDownloadDir(): string {
+  return customDownloadDir ?? join(app.getPath('userData'), 'bonsai')
+}
+
+function getConfigPath(): string {
+  return join(app.getPath('userData'), 'bonsai-config.json')
+}
+
+// Load saved download dir on startup
+try {
+  const cfg = readFileSync(getConfigPath(), 'utf-8')
+  const parsed = JSON.parse(cfg)
+  if (parsed.downloadDir && existsSync(parsed.downloadDir)) {
+    customDownloadDir = parsed.downloadDir
+  }
+} catch { /* no config yet */ }
+
 function getModelDir(): string {
-  return join(app.getPath('userData'), 'bonsai')
+  return getDownloadDir()
 }
 function getModelPath(): string {
   return join(getModelDir(), MODEL_FILE)
@@ -38,6 +58,26 @@ function getLlamaDir(): string {
 }
 function getLlamaServerPath(): string {
   return join(getLlamaDir(), 'llama-server.exe')
+}
+
+export function getBonsaiDownloadDir(): string {
+  return getDownloadDir()
+}
+
+export async function pickBonsaiDownloadDir(): Promise<string | null> {
+  const result = await dialog.showOpenDialog({
+    title: 'Choose where to download Bonsai model files',
+    message: 'Select a drive/folder with at least 5 GB of free space for the Bonsai 27B model',
+    properties: ['openDirectory', 'createDirectory']
+  })
+  if (result.canceled || result.filePaths.length === 0) return null
+  const dir = result.filePaths[0]
+  customDownloadDir = dir
+  // Save to config
+  writeFileSync(getConfigPath(), JSON.stringify({ downloadDir: dir }))
+  // Re-check status at new location
+  checkBonsaiStatus()
+  return dir
 }
 
 // ---- Status management ----

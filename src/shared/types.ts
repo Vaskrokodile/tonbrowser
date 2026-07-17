@@ -180,7 +180,9 @@ export const IPC = {
   BONSAI_DOWNLOAD_PROGRESS: 'bonsai:downloadProgress',
   BONSAI_LOAD: 'bonsai:load',
   BONSAI_UNLOAD: 'bonsai:unload',
-  BONSAI_ON_STATUS_CHANGE: 'bonsai:onStatusChange'
+  BONSAI_ON_STATUS_CHANGE: 'bonsai:onStatusChange',
+  BONSAI_SET_DOWNLOAD_DIR: 'bonsai:setDownloadDir',
+  BONSAI_GET_DOWNLOAD_DIR: 'bonsai:getDownloadDir'
 } as const
 
 export type BonsaiState = 'not-downloaded' | 'downloading' | 'downloaded' | 'loading' | 'ready' | 'error'
