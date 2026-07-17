@@ -6,6 +6,7 @@ import { pipeline } from 'stream/promises'
 import { Readable } from 'stream'
 import { IPC } from '@shared/types'
 import type { BonsaiStatus, BonsaiState } from '@shared/types'
+import { getMainWindow } from '../window.js'
 
 // ---- Constants ----
 // Pre-built llama.cpp binary (PrismML fork with Q1_0 support) for Windows CUDA 12.4
@@ -65,11 +66,17 @@ export function getBonsaiDownloadDir(): string {
 }
 
 export async function pickBonsaiDownloadDir(): Promise<string | null> {
-  const result = await dialog.showOpenDialog({
+  // Need a parent window for the dialog to show on Windows
+  const parent = getMainWindow()
+  const opts: Electron.OpenDialogOptions = {
     title: 'Choose where to download Bonsai model files',
     message: 'Select a drive/folder with at least 5 GB of free space for the Bonsai 27B model',
-    properties: ['openDirectory', 'createDirectory']
-  })
+    properties: ['openDirectory'],
+    buttonLabel: 'Select Folder'
+  }
+  const result = parent
+    ? await dialog.showOpenDialog(parent, opts)
+    : await dialog.showOpenDialog(opts)
   if (result.canceled || result.filePaths.length === 0) return null
   const dir = result.filePaths[0]
   customDownloadDir = dir

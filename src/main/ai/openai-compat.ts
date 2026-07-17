@@ -35,15 +35,33 @@ interface OpenAIStreamChunk {
 }
 
 export class OpenAICompatProvider implements AIProvider {
-  constructor(private baseUrl: string, private model: string) {}
+  constructor(
+    private baseUrl: string,
+    private model: string,
+    private apiKey?: string,
+    private extraHeaders?: Record<string, string>
+  ) {}
 
   private url(path: string): string {
     return `${this.baseUrl.replace(/\/$/, '')}${path}`
   }
 
+  private headers(): Record<string, string> {
+    const h: Record<string, string> = { 'Content-Type': 'application/json' }
+    if (this.apiKey) {
+      h['Authorization'] = `Bearer ${this.apiKey}`
+    } else {
+      h['Authorization'] = 'Bearer not-needed'
+    }
+    if (this.extraHeaders) {
+      Object.assign(h, this.extraHeaders)
+    }
+    return h
+  }
+
   async ping(): Promise<boolean> {
     try {
-      const res = await fetch(this.url('/models'), { method: 'GET', signal: AbortSignal.timeout(3000) })
+      const res = await fetch(this.url('/models'), { method: 'GET', headers: this.headers(), signal: AbortSignal.timeout(3000) })
       return res.ok
     } catch {
       return false
@@ -51,7 +69,7 @@ export class OpenAICompatProvider implements AIProvider {
   }
 
   async listModels(): Promise<string[]> {
-    const res = await fetch(this.url('/models'), { method: 'GET' })
+    const res = await fetch(this.url('/models'), { method: 'GET', headers: this.headers() })
     if (!res.ok) throw new Error(`GET /models returned ${res.status}`)
     const json = (await res.json()) as { data: Array<{ id: string }> }
     return json.data.map((m) => m.id)
@@ -72,7 +90,7 @@ export class OpenAICompatProvider implements AIProvider {
 
     const res = await fetch(this.url('/chat/completions'), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer not-needed' },
+      headers: this.headers(),
       body: JSON.stringify(body),
       signal: opts.signal
     })

@@ -37,7 +37,16 @@ export function CommandPalette() {
     ]
     if (!query) return base
     const q = query.toLowerCase()
-    return base.filter((c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q))
+    const filtered = base.filter((c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q))
+    // Add a web search command at the top
+    filtered.unshift({
+      id: 'web-search',
+      label: `Search the web for "${query}"`,
+      hint: '↵',
+      group: 'Search',
+      run: () => { browser.search(query); close() }
+    })
+    return filtered
   }, [query, browser, ai])
 
   useEffect(() => {

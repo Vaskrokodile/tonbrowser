@@ -1,4 +1,4 @@
-import { getSettings } from '../store.js'
+import { getSettings, getSecret } from '../store.js'
 import { OllamaProvider } from './ollama.js'
 import { OpenAICompatProvider } from './openai-compat.js'
 import type { AIProvider } from './provider.js'
@@ -12,10 +12,29 @@ export function buildProvider(): AIProvider {
     const url = getBonsaiServerUrl()
     if (url) return new OpenAICompatProvider(url, 'bonsai')
   }
-  // Fall back to the configured provider (Ollama, etc.)
   const settings = getSettings()
   const cfg = settings.providers[settings.activeProvider]
-  return new OllamaProvider(cfg.baseUrl, cfg.model)
+  switch (cfg.id) {
+    case 'ollama':
+      return new OllamaProvider(cfg.baseUrl, cfg.model)
+    case 'openrouter': {
+      const key = getSecret('openrouter', 'apiKey') ?? undefined
+      return new OpenAICompatProvider(cfg.baseUrl, cfg.model, key, {
+        'HTTP-Referer': 'https://tonbrowser.ai',
+        'X-Title': 'TonBrowser'
+      })
+    }
+    case 'openai': {
+      const key = getSecret('openai', 'apiKey') ?? undefined
+      return new OpenAICompatProvider(cfg.baseUrl, cfg.model, key)
+    }
+    case 'anthropic': {
+      const key = getSecret('anthropic', 'apiKey') ?? undefined
+      return new OpenAICompatProvider(cfg.baseUrl, cfg.model, key)
+    }
+    default:
+      return new OllamaProvider(cfg.baseUrl, cfg.model)
+  }
 }
 
 const SIDEBAR_SYSTEM_PROMPT = `You are TonBrowser's AI companion. You run inside a browser sidebar and can see the page the user is currently viewing.
@@ -55,4 +74,24 @@ function snapshotToText(s: PageSnapshot): string {
     .map((e) => `${e.id} [${e.tag}] ${e.text}${e.href ? ' → ' + e.href : ''}`)
     .join('\n')
   return `URL: ${s.url}\nTitle: ${s.title}\n\nPage text:\n${s.textContent}\n\nInteractive elements (top 60):\n${els}`
+}
+
+// ---- Search: AI answer for the search results page ----
+
+const SEARCH_SYSTEM_PROMPT = `You are TonBrowser's research assistant. The user typed a search query in the browser's search bar. Provide a clear, informative answer to their query.
+
+Be concise but thorough. If the query is a question, answer it directly. If it's a topic, provide a brief overview. Use markdown formatting for readability (headers, bullet points, bold). Keep your answer under 300 words unless the topic truly requires more depth.
+
+Do not mention that you are an AI or that you don't have real-time data. Just answer helpfully.`
+
+export async function searchAnswer(
+  query: string,
+  onToken: (delta: string) => void
+): Promise<void> {
+  const provider = buildProvider()
+  const messages: ChatMessage[] = [
+    { role: 'system', content: SEARCH_SYSTEM_PROMPT },
+    { role: 'user', content: query }
+  ]
+  await provider.chat({ messages, onToken })
 }

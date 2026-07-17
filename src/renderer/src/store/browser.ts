@@ -11,6 +11,8 @@ interface BrowserStore {
   settingsOpen: boolean
   paletteOpen: boolean
   theme: 'light' | 'dark'
+  // Search results page
+  searchQuery: string | null
 
   init: () => Promise<void>
   setTabs: (activeId: string | null, tabs: TabState[]) => void
@@ -27,6 +29,8 @@ interface BrowserStore {
   openPalette: (open: boolean) => void
   toggleTheme: () => void
   setTheme: (t: 'light' | 'dark') => void
+  search: (query: string) => void
+  clearSearch: () => void
 }
 
 export const useBrowser = create<BrowserStore>((set, get) => ({
@@ -37,6 +41,7 @@ export const useBrowser = create<BrowserStore>((set, get) => ({
   settingsOpen: false,
   paletteOpen: false,
   theme: 'light',
+  searchQuery: null,
 
   init: async () => {
     // Subscribe to tab state changes from main.
@@ -63,12 +68,12 @@ export const useBrowser = create<BrowserStore>((set, get) => ({
 
   setActive: async (id) => {
     await ton.tab.activate(id)
-    set({ activeId: id })
+    set({ activeId: id, searchQuery: null })
   },
 
   newTab: async (url) => {
     const id = await ton.tab.create(url)
-    set({ activeId: id })
+    set({ activeId: id, searchQuery: null })
   },
 
   closeTab: async (id) => {
@@ -76,6 +81,8 @@ export const useBrowser = create<BrowserStore>((set, get) => ({
   },
 
   navigate: async (url) => {
+    // Clear search results page when navigating to a real URL
+    if (get().searchQuery) set({ searchQuery: null })
     const id = get().activeId
     if (id) await ton.tab.navigate(id, url)
   },
@@ -110,5 +117,13 @@ export const useBrowser = create<BrowserStore>((set, get) => ({
     document.documentElement.classList.toggle('dark', t === 'dark')
     try { localStorage.setItem('tonbrowser-theme', t) } catch { /* ignore */ }
     ton.settings.set({ theme: t })
+  },
+
+  search: (query) => {
+    set({ searchQuery: query })
+  },
+
+  clearSearch: () => {
+    set({ searchQuery: null })
   }
 }))

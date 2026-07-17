@@ -164,14 +164,14 @@ export function SettingsModal() {
           {/* Provider selection */}
           <section>
             <SectionLabel>AI Provider</SectionLabel>
-            <div className="grid grid-cols-3 gap-2.5">
-              {(['ollama', 'openai', 'anthropic'] as ProviderId[]).map((p) => (
+            <div className="grid grid-cols-4 gap-2.5">
+              {(['ollama', 'openai', 'anthropic', 'openrouter'] as ProviderId[]).map((p) => (
                 <SelectCard
                   key={p}
                   active={settings.activeProvider === p}
                   onClick={() => setSettings({ ...settings, activeProvider: p })}
                 >
-                  {p}
+                  {p === 'openrouter' ? 'OpenRouter' : p === 'ollama' ? 'Ollama' : p === 'openai' ? 'OpenAI' : 'Anthropic'}
                 </SelectCard>
               ))}
             </div>
@@ -238,9 +238,26 @@ export function SettingsModal() {
                     className="input-base w-full"
                     value={apiKey}
                     onChange={(e) => setApiKey(e.target.value)}
-                    placeholder="Leave blank to keep existing key"
+                    placeholder={
+                      settings.activeProvider === 'openrouter'
+                        ? 'sk-or-v1-… (get one at openrouter.ai/keys)'
+                        : 'Leave blank to keep existing key'
+                    }
                   />
                 </Field>
+              )}
+
+              {settings.activeProvider === 'openrouter' && (
+                <div className="rounded-xl border border-accent/20 bg-accent-soft px-3.5 py-3">
+                  <div className="text-xs text-accent font-medium mb-1">OpenRouter</div>
+                  <div className="text-xs text-ink-600 leading-relaxed">
+                    Access 100+ models (Claude, GPT-4, Llama, etc.) with one API key.
+                    Set the model ID above (e.g. <span className="font-mono text-ink-800">anthropic/claude-3.5-sonnet</span>,
+                    <span className="font-mono text-ink-800"> openai/gpt-4o</span>,
+                    <span className="font-mono text-ink-800"> google/gemini-flash-1.5</span>).
+                    Get your key at <span className="font-mono text-accent">openrouter.ai/keys</span>.
+                  </div>
+                </div>
               )}
 
               <Field label="Max agent steps">
@@ -266,6 +283,8 @@ export function SettingsModal() {
               <div className="text-xs text-ink-600 leading-relaxed">
                 {settings.activeProvider === 'ollama'
                   ? 'Ollama runs locally on your machine. No data leaves your computer. Make sure Ollama is installed and running (ollama serve).'
+                  : settings.activeProvider === 'openrouter'
+                  ? 'OpenRouter routes your requests to the model provider you specify. API keys are encrypted with your OS credential store (DPAPI on Windows, Keychain on macOS) and never written to disk in plaintext.'
                   : 'API keys are encrypted with your OS credential store (DPAPI on Windows, Keychain on macOS) and never written to disk in plaintext.'}
               </div>
             </div>

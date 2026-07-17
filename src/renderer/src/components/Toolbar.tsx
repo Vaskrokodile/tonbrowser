@@ -13,19 +13,31 @@ export function Toolbar() {
   const sidebarOpen = useBrowser((s) => s.sidebarOpen)
 
   const activeTab = tabs.find((t) => t.id === activeId)
+  const searchQuery = useBrowser((s) => s.searchQuery)
   const [urlValue, setUrlValue] = useState('')
   const [focused, setFocused] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (activeTab && !focused) setUrlValue(activeTab.url === 'about:blank' ? '' : activeTab.url)
-  }, [activeTab?.url, focused])
+    if (focused) return
+    if (searchQuery) {
+      setUrlValue(searchQuery)
+    } else if (activeTab) {
+      setUrlValue(activeTab.url === 'about:blank' ? '' : activeTab.url)
+    }
+  }, [activeTab?.url, focused, searchQuery])
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const v = urlValue.trim()
     if (v) {
-      navigate(v)
+      // Check if it's a URL or a search query
+      if (/^https?:\/\//i.test(v) || (/^[\w-]+(\.[\w-]+)+.*$/.test(v) && !/\s/.test(v))) {
+        navigate(v)
+      } else {
+        // Search query — show search results page
+        useBrowser.getState().search(v)
+      }
       inputRef.current?.blur()
     }
   }

@@ -76,7 +76,30 @@ const api = {
     confirmResponse: (runId: string, approved: boolean) =>
       ipcRenderer.invoke(IPC.AI_AGENT_CONFIRM_RESPONSE, runId, approved),
 
-    extractPage: () => ipcRenderer.invoke(IPC.AI_EXTRACT_PAGE)
+    extractPage: () => ipcRenderer.invoke(IPC.AI_EXTRACT_PAGE),
+
+    // Search (AI answer for search results page)
+    search: (query: string) => ipcRenderer.invoke(IPC.AI_SEARCH, query),
+    onSearchChunk: (cb: (delta: string) => void) => {
+      const h = (_e: unknown, delta: string) => cb(delta)
+      ipcRenderer.on(IPC.AI_SEARCH_CHUNK, h)
+      return () => ipcRenderer.removeListener(IPC.AI_SEARCH_CHUNK, h)
+    },
+    onSearchDone: (cb: () => void) => {
+      const h = () => cb()
+      ipcRenderer.on(IPC.AI_SEARCH_DONE, h)
+      return () => ipcRenderer.removeListener(IPC.AI_SEARCH_DONE, h)
+    },
+    onSearchError: (cb: (err: string) => void) => {
+      const h = (_e: unknown, err: string) => cb(err)
+      ipcRenderer.on(IPC.AI_SEARCH_ERROR, h)
+      return () => ipcRenderer.removeListener(IPC.AI_SEARCH_ERROR, h)
+    }
+  },
+
+  // Web search (DuckDuckGo results)
+  web: {
+    search: (query: string) => ipcRenderer.invoke(IPC.WEB_SEARCH, query)
   },
 
   // Settings

@@ -29,7 +29,8 @@ import { extractPage } from './ai/extract.js'
 import { runAgent, cancelAgent, resolveConfirmation } from './ai/agent.js'
 import { OllamaProvider } from './ai/ollama.js'
 import { getMainWindow } from './window.js'
-import { buildProvider, chat } from './ai/chat.js'
+import { buildProvider, chat, searchAnswer } from './ai/chat.js'
+import { webSearch } from './ai/websearch.js'
 import {
   checkBonsaiStatus,
   downloadBonsai,
@@ -83,6 +84,23 @@ export function registerIpcHandlers(): void {
 
   // ---- AI: page extraction (manual, for sidebar context view) ----
   ipcMain.handle(IPC.AI_EXTRACT_PAGE, async () => extractPage())
+
+  // ---- AI: search (research query → streaming AI answer) ----
+  ipcMain.handle(IPC.AI_SEARCH, async (e, query: string) => {
+    try {
+      await searchAnswer(query, (delta) => {
+        e.sender.send(IPC.AI_SEARCH_CHUNK, delta)
+      })
+      e.sender.send(IPC.AI_SEARCH_DONE)
+    } catch (err) {
+      e.sender.send(IPC.AI_SEARCH_ERROR, String(err))
+    }
+  })
+
+  // ---- Web search (DuckDuckGo HTML parse) ----
+  ipcMain.handle(IPC.WEB_SEARCH, async (_e, query: string) => {
+    return webSearch(query)
+  })
 
   // ---- Settings ----
   ipcMain.handle(IPC.SETTINGS_GET, () => getSettings())

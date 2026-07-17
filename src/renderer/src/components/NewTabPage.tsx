@@ -53,7 +53,13 @@ export function NewTabPage() {
     e.preventDefault()
     const q = query.trim()
     if (q) {
-      navigate(q)
+      // Check if it's a URL or a search query
+      if (/^https?:\/\//i.test(q) || (/^[\w-]+(\.[\w-]+)+.*$/.test(q) && !/\s/.test(q))) {
+        navigate(q)
+      } else {
+        // It's a search query — show the search results page
+        useBrowser.getState().search(q)
+      }
     }
   }
 

@@ -1,18 +1,28 @@
-Add drive picker for Bonsai download + liquid glass 3D dark theme redesign
+Fix file picker, add OpenRouter provider, AI-powered search results page
 
-- Bonsai: user can now pick a custom download directory via native folder
-  picker (solves "not enough space" on C: drive). Choice persists in
-  bonsai-config.json and is re-checked on startup.
-- Theme: darker obsidian base (surface-100 now 12/14/20), pure-white ink-900,
-  wet specular top highlights on all glass surfaces, deeper bottom shadows
-  for real 3D depth. backdrop-filter blur+saturate on glass panels.
-- New button system: btn-primary (gradient accent), btn-glass (frosted white),
-  btn-secondary (translucent white). All use liquid glass with inset highlights.
-- Settings modal rewritten: visible button text, sectioned layout, theme
-  toggle, Bonsai card with state badge + download dir picker + progress bar.
-- All components (TabBar, Toolbar, AISidebar, CommandPalette, NewTabPage,
-  AgentConfirmDialog, WindowControls, ActionButton) migrated to white/10
-  translucent surfaces with border-white/10 borders.
+- Fix: "Choose" button in Bonsai settings now opens the native file dialog
+  by passing the parent BrowserWindow to dialog.showOpenDialog (required on
+  Windows for the dialog to appear).
+- OpenRouter provider: added as a 4th provider option in settings. Users
+  can enter their OpenRouter API key (encrypted in OS keychain) and set
+  any model ID (e.g. anthropic/claude-3.5-sonnet, openai/gpt-4o). The
+  OpenAICompatProvider now accepts an API key + extra headers, and
+  buildProvider in both chat.ts and agent.ts routes OpenRouter requests
+  with the proper Authorization header and HTTP-Referer/X-Title headers.
+  OpenAI and Anthropic providers are also now fully wired (previously
+  stubs that fell back to Ollama).
+- AI search results page: when the user types a search query (not a URL)
+  in the new tab search bar, toolbar address bar, or command palette,
+  TonBrowser now shows a custom search results page with:
+  1. AI answer panel at the top (streaming from the active provider —
+     works with OpenRouter, Ollama, or Bonsai)
+  2. Web results below (fetched from DuckDuckGo HTML, parsed into
+     title/url/snippet cards)
+  The AI panel can be collapsed. Clicking a web result navigates to it
+  normally. A new search can be typed in the sticky search bar at top.
+- New IPC channels: AI_SEARCH (streaming AI answer), WEB_SEARCH (DuckDuckGo
+  HTML fetch + parse). New websearch.ts module parses DDG results.
+- Command palette: typing a query now shows a "Search the web for ..." option.
 
 Generated with [Devin](https://devin.ai)
 

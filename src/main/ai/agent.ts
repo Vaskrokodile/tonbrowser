@@ -27,7 +27,6 @@ import type {
 
 // Builds the provider instance from current settings.
 function buildProvider(): AIProvider {
-  // If the local Bonsai model is loaded, use it.
   if (isBonsaiReady()) {
     const url = getBonsaiServerUrl()
     if (url) return new OpenAICompatProvider(url, 'bonsai')
@@ -37,7 +36,21 @@ function buildProvider(): AIProvider {
   switch (cfg.id) {
     case 'ollama':
       return new OllamaProvider(cfg.baseUrl, cfg.model)
-    // openai / anthropic stubs — wired in a follow-up. Provider layer is in place.
+    case 'openrouter': {
+      const key = getSecret('openrouter', 'apiKey') ?? undefined
+      return new OpenAICompatProvider(cfg.baseUrl, cfg.model, key, {
+        'HTTP-Referer': 'https://tonbrowser.ai',
+        'X-Title': 'TonBrowser'
+      })
+    }
+    case 'openai': {
+      const key = getSecret('openai', 'apiKey') ?? undefined
+      return new OpenAICompatProvider(cfg.baseUrl, cfg.model, key)
+    }
+    case 'anthropic': {
+      const key = getSecret('anthropic', 'apiKey') ?? undefined
+      return new OpenAICompatProvider(cfg.baseUrl, cfg.model, key)
+    }
     default:
       return new OllamaProvider(cfg.baseUrl, cfg.model)
   }

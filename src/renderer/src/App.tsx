@@ -10,6 +10,7 @@ import { AgentConfirmDialog } from './components/AgentConfirmDialog'
 import { WindowControls } from './components/WindowControls'
 import { ActionButton } from './components/ActionButton'
 import { NewTabPage } from './components/NewTabPage'
+import { SearchResultsPage } from './components/SearchResultsPage'
 
 export default function App() {
   const isMac = typeof window !== 'undefined' && window.ton?.platform === 'darwin'
@@ -24,6 +25,8 @@ export default function App() {
   const activeId = useBrowser((s) => s.activeId)
   const activeTab = tabs.find((t) => t.id === activeId)
   const isNewTab = !activeTab || activeTab.url === 'about:blank'
+  const searchQuery = useBrowser((s) => s.searchQuery)
+  const isSearchPage = !!searchQuery
 
   const contentRef = useRef<HTMLDivElement>(null)
 
@@ -67,7 +70,7 @@ export default function App() {
   // view to 0x0 so it doesn't cover the React UI (WebContentsView always
   // renders on top of the parent).
   const modalOpen = paletteOpen || settingsOpen || !!pendingConfirm
-  const hideContentView = modalOpen || isNewTab
+  const hideContentView = modalOpen || isNewTab || isSearchPage
   useLayoutEffect(() => {
     const report = () => {
       if (hideContentView) {
@@ -135,7 +138,7 @@ export default function App() {
 
       <div className="flex flex-1 min-h-0">
         <div ref={contentRef} className="flex-1 min-w-0 bg-surface-100 relative">
-          {isNewTab ? <NewTabPage /> : null}
+          {isSearchPage ? <SearchResultsPage /> : isNewTab ? <NewTabPage /> : null}
         </div>
 
         {sidebarOpen && <AISidebar width={sidebarWidth} />}

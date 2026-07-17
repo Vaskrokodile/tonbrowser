@@ -41,6 +41,12 @@ const DEFAULT_STORE: StoreData = {
         baseUrl: 'https://api.anthropic.com/v1',
         model: 'claude-3-5-sonnet-20241022',
         maxAgentSteps: 20
+      },
+      openrouter: {
+        id: 'openrouter',
+        baseUrl: 'https://openrouter.ai/api/v1',
+        model: 'anthropic/claude-3.5-sonnet',
+        maxAgentSteps: 20
       }
     },
     sidebarWidth: 380,

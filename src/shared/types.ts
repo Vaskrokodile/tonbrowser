@@ -24,9 +24,16 @@ export interface Bookmark {
   createdAt: number
 }
 
+export interface WebSearchResult {
+  title: string
+  url: string
+  snippet: string
+  favicon?: string
+}
+
 // ---- AI ----
 
-export type ProviderId = 'ollama' | 'openai' | 'anthropic'
+export type ProviderId = 'ollama' | 'openai' | 'anthropic' | 'openrouter'
 
 export interface ProviderConfig {
   id: ProviderId
@@ -158,6 +165,15 @@ export const IPC = {
   AI_AGENT_DONE: 'ai:agentDone',
 
   AI_EXTRACT_PAGE: 'ai:extractPage',
+
+  // AI: search (research query → AI answer + web results)
+  AI_SEARCH: 'ai:search',
+  AI_SEARCH_CHUNK: 'ai:searchChunk',
+  AI_SEARCH_DONE: 'ai:searchDone',
+  AI_SEARCH_ERROR: 'ai:searchError',
+
+  // Web search results
+  WEB_SEARCH: 'web:search',
 
   // Settings
   SETTINGS_GET: 'settings:get',

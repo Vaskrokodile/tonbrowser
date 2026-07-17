@@ -36,7 +36,18 @@ export interface TonApi {
     onConfirm: (cb: (payload: { runId: string; stepIndex: number; action: import('@shared/types').AgentAction }) => void) => () => void
     confirmResponse: (runId: string, approved: boolean) => Promise<void>
     extractPage: () => Promise<import('@shared/types').PageSnapshot | null>
+
+    // Search (AI answer for search results page)
+    search: (query: string) => Promise<void>
+    onSearchChunk: (cb: (delta: string) => void) => () => void
+    onSearchDone: (cb: () => void) => () => void
+    onSearchError: (cb: (err: string) => void) => () => void
   }
+
+  // Web search (DuckDuckGo results)
+  web: {
+    search: (query: string) => Promise<import('@shared/types').WebSearchResult[]>
+  },
   settings: {
     get: () => Promise<ReturnType<typeof Object> & {
       activeProvider: import('@shared/types').ProviderId
