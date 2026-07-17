@@ -17,7 +17,7 @@ export function ActionButton({
       className={`h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150 ${
         active
           ? 'text-accent bg-accent-soft'
-          : 'text-ink-500 hover:text-ink-800 hover:bg-surface-300/50'
+          : 'text-ink-600 hover:text-ink-900 hover:bg-surface-300/50'
       }`}
       aria-label={ariaLabel}
       title={title}

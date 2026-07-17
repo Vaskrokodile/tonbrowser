@@ -18,7 +18,7 @@ export function TabBar() {
             className={`group flex items-center gap-2 h-8 pl-2.5 pr-1.5 rounded-lg cursor-pointer min-w-[140px] max-w-[220px] transition-all duration-150 shrink-0 ${
               isActive
                 ? 'bg-surface-0 text-ink-900 shadow-raised'
-                : 'text-ink-500 hover:bg-surface-0/40 hover:text-ink-700'
+                : 'text-ink-600 hover:bg-surface-300/40 hover:text-ink-800'
             }`}
           >
             {tab.isLoading ? (

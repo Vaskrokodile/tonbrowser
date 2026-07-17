@@ -19,8 +19,8 @@ export function createMainWindow(): BrowserWindow {
     minWidth: 900,
     minHeight: 600,
     backgroundColor: isDark ? '#0a0c10' : '#f4f6f9',
-    titleBarStyle: 'hidden',
     frame: false,
+    titleBarStyle: process.platform === 'darwin' ? 'hidden' : undefined,
     trafficLightPosition: process.platform === 'darwin' ? { x: 12, y: 14 } : undefined,
     webPreferences: {
       preload: join(__dirname, '../preload/index.mjs'),

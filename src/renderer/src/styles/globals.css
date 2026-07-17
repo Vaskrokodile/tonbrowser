@@ -68,62 +68,62 @@
 
 /* Dark: deep slate, liquid glass with cool blue tint. Premium, not neon. */
 .dark {
-  --c-surface-0: 30 33 42;
-  --c-surface-50: 24 27 35;
-  --c-surface-100: 14 16 22;
-  --c-surface-200: 22 25 33;
-  --c-surface-300: 36 41 54;
-  --c-surface-400: 50 56 72;
-  --c-surface-500: 68 75 94;
+  --c-surface-0: 42 47 62;
+  --c-surface-50: 32 37 50;
+  --c-surface-100: 18 20 28;
+  --c-surface-200: 28 32 44;
+  --c-surface-300: 44 50 66;
+  --c-surface-400: 60 67 86;
+  --c-surface-500: 82 90 112;
 
-  --c-ink-900: 245 248 252;
-  --c-ink-800: 224 229 238;
-  --c-ink-700: 168 177 196;
-  --c-ink-600: 122 131 152;
-  --c-ink-500: 92 101 122;
-  --c-ink-400: 64 71 90;
-  --c-ink-300: 44 50 66;
-  --c-ink-200: 28 32 44;
+  --c-ink-900: 248 250 252;
+  --c-ink-800: 230 235 245;
+  --c-ink-700: 180 190 210;
+  --c-ink-600: 140 150 172;
+  --c-ink-500: 110 120 142;
+  --c-ink-400: 80 90 110;
+  --c-ink-300: 54 62 80;
+  --c-ink-200: 36 42 56;
 
   --c-accent: 99 145 255;
   --c-accent-hover: 130 170 255;
   --c-accent-soft: 99 145 255;
-  --c-accent-soft-alpha: 0.12;
+  --c-accent-soft-alpha: 0.15;
   --c-accent-ring: 99 145 255;
 
   --c-danger: 255 95 95;
   --c-success: 72 207 142;
   --c-warn: 245 181 68;
 
-  --shadow-glass: 0 1px 0 rgba(255,255,255,0.04) inset, 0 1px 2px rgba(0,0,0,0.20), 0 8px 24px rgba(0,0,0,0.35);
-  --shadow-glass-strong: 0 1px 0 rgba(255,255,255,0.05) inset, 0 1px 3px rgba(0,0,0,0.25), 0 12px 32px rgba(0,0,0,0.45);
-  --shadow-panel: 0 1px 0 rgba(255,255,255,0.04) inset, 0 2px 4px rgba(0,0,0,0.30), 0 20px 48px rgba(0,0,0,0.50);
+  --shadow-glass: 0 1px 0 rgba(255,255,255,0.06) inset, 0 1px 2px rgba(0,0,0,0.20), 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-glass-strong: 0 1px 0 rgba(255,255,255,0.08) inset, 0 1px 3px rgba(0,0,0,0.25), 0 12px 32px rgba(0,0,0,0.45);
+  --shadow-panel: 0 1px 0 rgba(255,255,255,0.06) inset, 0 2px 4px rgba(0,0,0,0.30), 0 20px 48px rgba(0,0,0,0.50);
   --shadow-raised: 0 1px 2px rgba(0,0,0,0.30), 0 4px 12px rgba(0,0,0,0.25);
-  --shadow-button: 0 1px 0 rgba(255,255,255,0.06) inset, 0 1px 2px rgba(0,0,0,0.25);
-  --shadow-button-hover: 0 1px 0 rgba(255,255,255,0.08) inset, 0 2px 6px rgba(0,0,0,0.30);
-  --shadow-inner: inset 0 1px 2px rgba(0,0,0,0.25);
+  --shadow-button: 0 1px 0 rgba(255,255,255,0.08) inset, 0 1px 2px rgba(0,0,0,0.25);
+  --shadow-button-hover: 0 1px 0 rgba(255,255,255,0.10) inset, 0 2px 6px rgba(0,0,0,0.30);
+  --shadow-inner: inset 0 1px 2px rgba(0,0,0,0.30);
 
-  --glass-bg: 24 27 35;
-  --glass-bg-alpha: 0.80;
+  --glass-bg: 32 37 50;
+  --glass-bg-alpha: 1;
   --glass-border: 255 255 255;
-  --glass-border-alpha: 0.06;
-  --glass-panel-bg: 20 23 31;
-  --glass-panel-bg-alpha: 0.92;
+  --glass-border-alpha: 0.08;
+  --glass-panel-bg: 28 32 44;
+  --glass-panel-bg-alpha: 1;
   --glass-panel-border: 255 255 255;
-  --glass-panel-border-alpha: 0.07;
-  --glass-recessed-bg: 22 25 33;
-  --glass-recessed-bg-alpha: 0.60;
-  --glass-recessed-border: 36 41 54;
-  --glass-recessed-border-alpha: 0.60;
+  --glass-panel-border-alpha: 0.10;
+  --glass-recessed-bg: 22 26 36;
+  --glass-recessed-bg-alpha: 1;
+  --glass-recessed-border: 44 50 66;
+  --glass-recessed-border-alpha: 1;
 
-  --ambient-gradient: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(99, 145, 255, 0.06), transparent 60%),
-                      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(99, 145, 255, 0.03), transparent 60%);
+  --ambient-gradient: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(99, 145, 255, 0.08), transparent 60%),
+                      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(99, 145, 255, 0.04), transparent 60%);
 
-  --scrollbar-thumb: rgba(255, 255, 255, 0.10);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.22);
 
-  --modal-overlay: rgba(0, 0, 0, 0.55);
-  --modal-overlay-strong: rgba(0, 0, 0, 0.65);
+  --modal-overlay: rgba(0, 0, 0, 0.60);
+  --modal-overlay-strong: rgba(0, 0, 0, 0.70);
 }
 
 /* Default alpha values for accent-soft (light mode) */
@@ -162,16 +162,12 @@
 
 @layer components {
   .glass {
-    background-color: rgb(var(--glass-bg) / var(--glass-bg-alpha));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background-color: rgb(var(--glass-bg));
     border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
     box-shadow: var(--shadow-glass);
   }
   .glass-panel {
-    background-color: rgb(var(--glass-panel-bg) / var(--glass-panel-bg-alpha));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background-color: rgb(var(--glass-panel-bg));
     border: 1px solid rgb(var(--glass-panel-border) / var(--glass-panel-border-alpha));
     box-shadow: var(--shadow-glass-strong);
   }

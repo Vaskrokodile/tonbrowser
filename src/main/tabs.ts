@@ -120,6 +120,8 @@ export function createTab(url = 'about:blank'): string {
       sandbox: true
     }
   })
+  // Set a visible background so about:blank doesn't show the dark chrome behind it.
+  view.setBackgroundColor('#ffffff')
 
   const state: TabState = {
     id,

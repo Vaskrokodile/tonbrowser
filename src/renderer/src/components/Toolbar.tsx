@@ -33,7 +33,7 @@ export function Toolbar() {
   const isSecure = activeTab?.url.startsWith('https://')
 
   return (
-    <div className="flex items-center gap-1 h-11 px-3 glass border-b border-surface-300/30 shrink-0">
+    <div className="flex items-center gap-1 h-11 px-3 glass border-b border-surface-300/60 shrink-0">
       <NavButton onClick={goBack} disabled={!activeTab?.canGoBack} label="Back">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
           <path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -118,7 +118,7 @@ function NavButton({ onClick, disabled, label, children }: { onClick: () => void
     <button
       onClick={onClick}
       disabled={disabled}
-      className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-800 hover:bg-surface-300/50 transition-all disabled:text-ink-300 disabled:hover:bg-transparent disabled:cursor-default"
+      className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-600 hover:text-ink-900 hover:bg-surface-300/50 transition-all disabled:text-ink-400 disabled:hover:bg-transparent disabled:cursor-default"
       aria-label={label}
       title={label}
     >

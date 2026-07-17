@@ -84,7 +84,7 @@ export default function App() {
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-surface-100">
       {/* Unified top bar: drag region + tabs + actions + window controls */}
       <div
-        className="flex items-center h-11 px-2 gap-1 glass border-b border-surface-300/30 select-none shrink-0"
+        className="flex items-center h-11 px-2 gap-1 glass border-b border-surface-300/60 select-none shrink-0"
         style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
       >
         {/* macOS traffic lights get space; on Windows/Linux we show custom controls on the right. */}
