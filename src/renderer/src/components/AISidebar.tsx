@@ -51,7 +51,7 @@ export function AISidebar({ width }: Props) {
 
   return (
     <div
-      className="relative flex flex-col shrink-0 glass-panel border-l border-surface-300/50"
+      className="relative flex flex-col shrink-0 glass-panel border-l border-surface-300/30"
       style={{ width }}
     >
       {/* Resize handle */}
@@ -61,7 +61,7 @@ export function AISidebar({ width }: Props) {
       />
 
       {/* Header with mode switcher + close button */}
-      <div className="flex items-center gap-1 px-3 h-12 border-b border-surface-300/40 shrink-0">
+      <div className="flex items-center gap-1 px-3 h-12 border-b border-surface-300/30 shrink-0">
         <div className="flex items-center gap-1.5 mr-2">
           <div className="h-6 w-6 rounded-lg bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -85,12 +85,12 @@ export function AISidebar({ width }: Props) {
         )}
         <button
           onClick={() => useBrowser.getState().toggleSidebar()}
-          className="h-7 w-7 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-surface-300/50 transition-all shrink-0"
+          className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-surface-300/50 transition-all shrink-0"
           aria-label="Close sidebar"
           title="Close sidebar (Ctrl+B)"
         >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
         </button>
       </div>
@@ -190,13 +190,13 @@ function EmptyState({ mode, withPageContext }: { mode: 'chat' | 'agent'; withPag
       <div className="h-12 w-12 rounded-2xl glass mx-auto mb-3 flex items-center justify-center">
         {mode === 'chat' ? (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M4 5h16v11H8l-4 4V5z" stroke="#64748b" strokeWidth="1.5" strokeLinejoin="round" />
-            <path d="M8 9h8M8 12h5" stroke="#64748b" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" className="text-ink-400" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d="M8 9h8M8 12h5" stroke="currentColor" className="text-ink-400" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         ) : (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="3" stroke="#64748b" strokeWidth="1.5" />
-            <path d="M12 2v3M12 19v3M22 12h-3M5 12H2M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12M19.07 19.07l-2.12-2.12M7.05 7.05L4.93 4.93" stroke="#64748b" strokeWidth="1.5" strokeLinecap="round" />
+            <circle cx="12" cy="12" r="3" stroke="currentColor" className="text-ink-400" strokeWidth="1.5" />
+            <path d="M12 2v3M12 19v3M22 12h-3M5 12H2M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12M19.07 19.07l-2.12-2.12M7.05 7.05L4.93 4.93" stroke="currentColor" className="text-ink-400" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         )}
       </div>
@@ -219,8 +219,8 @@ function Message({ role, content, streaming }: { role: 'user' | 'assistant'; con
       <div
         className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words ${
           isUser
-            ? 'bg-accent text-white rounded-br-md shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_2px_8px_rgba(59,109,246,0.25)]'
-            : 'bg-surface-0/80 text-ink-800 border border-surface-300/60 rounded-bl-md shadow-raised'
+            ? 'bg-accent text-white rounded-br-md shadow-button'
+            : 'bg-surface-0/80 text-ink-800 border border-surface-300/40 rounded-bl-md shadow-raised'
         }`}
       >
         {content || (streaming ? <span className="text-ink-400">…</span> : '')}
@@ -305,7 +305,7 @@ function ChatInput({
   return (
     <div className={`flex items-end gap-2 rounded-xl p-2 transition-all duration-150 ${
       disabled ? 'bg-surface-200/50' : 'bg-surface-0/80 border border-surface-300 shadow-inner'
-    } focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgba(59,109,246,0.12)]`}>
+    } focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgb(var(--c-accent-ring)/0.18)]`}>
       <textarea
         ref={ref}
         value={value}

@@ -68,31 +68,31 @@
 
 /* Dark: deep slate, liquid glass with cool blue tint. Premium, not neon. */
 .dark {
-  --c-surface-0: 26 29 36;
-  --c-surface-50: 22 25 32;
-  --c-surface-100: 15 17 22;
-  --c-surface-200: 24 28 37;
-  --c-surface-300: 34 39 52;
-  --c-surface-400: 46 52 69;
-  --c-surface-500: 61 68 88;
+  --c-surface-0: 30 33 42;
+  --c-surface-50: 24 27 35;
+  --c-surface-100: 14 16 22;
+  --c-surface-200: 22 25 33;
+  --c-surface-300: 36 41 54;
+  --c-surface-400: 50 56 72;
+  --c-surface-500: 68 75 94;
 
-  --c-ink-900: 241 245 249;
-  --c-ink-800: 226 232 240;
-  --c-ink-700: 203 213 225;
-  --c-ink-600: 148 163 184;
-  --c-ink-500: 100 116 139;
-  --c-ink-400: 71 85 105;
-  --c-ink-300: 51 65 85;
-  --c-ink-200: 30 41 59;
+  --c-ink-900: 245 248 252;
+  --c-ink-800: 224 229 238;
+  --c-ink-700: 168 177 196;
+  --c-ink-600: 122 131 152;
+  --c-ink-500: 92 101 122;
+  --c-ink-400: 64 71 90;
+  --c-ink-300: 44 50 66;
+  --c-ink-200: 28 32 44;
 
-  --c-accent: 91 140 255;
-  --c-accent-hover: 122 163 255;
-  --c-accent-soft: 91 140 255;
+  --c-accent: 99 145 255;
+  --c-accent-hover: 130 170 255;
+  --c-accent-soft: 99 145 255;
   --c-accent-soft-alpha: 0.12;
-  --c-accent-ring: 91 140 255;
+  --c-accent-ring: 99 145 255;
 
-  --c-danger: 255 92 92;
-  --c-success: 62 207 142;
+  --c-danger: 255 95 95;
+  --c-success: 72 207 142;
   --c-warn: 245 181 68;
 
   --shadow-glass: 0 1px 0 rgba(255,255,255,0.04) inset, 0 1px 2px rgba(0,0,0,0.20), 0 8px 24px rgba(0,0,0,0.35);
@@ -101,29 +101,29 @@
   --shadow-raised: 0 1px 2px rgba(0,0,0,0.30), 0 4px 12px rgba(0,0,0,0.25);
   --shadow-button: 0 1px 0 rgba(255,255,255,0.06) inset, 0 1px 2px rgba(0,0,0,0.25);
   --shadow-button-hover: 0 1px 0 rgba(255,255,255,0.08) inset, 0 2px 6px rgba(0,0,0,0.30);
-  --shadow-inner: inset 0 1px 2px rgba(0,0,0,0.20);
+  --shadow-inner: inset 0 1px 2px rgba(0,0,0,0.25);
 
-  --glass-bg: 26 29 36;
-  --glass-bg-alpha: 0.70;
+  --glass-bg: 24 27 35;
+  --glass-bg-alpha: 0.80;
   --glass-border: 255 255 255;
   --glass-border-alpha: 0.06;
-  --glass-panel-bg: 22 25 32;
-  --glass-panel-bg-alpha: 0.85;
+  --glass-panel-bg: 20 23 31;
+  --glass-panel-bg-alpha: 0.92;
   --glass-panel-border: 255 255 255;
-  --glass-panel-border-alpha: 0.06;
-  --glass-recessed-bg: 24 28 37;
+  --glass-panel-border-alpha: 0.07;
+  --glass-recessed-bg: 22 25 33;
   --glass-recessed-bg-alpha: 0.60;
-  --glass-recessed-border: 34 39 52;
+  --glass-recessed-border: 36 41 54;
   --glass-recessed-border-alpha: 0.60;
 
-  --ambient-gradient: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(91, 140, 255, 0.05), transparent 60%),
-                      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(91, 140, 255, 0.03), transparent 60%);
+  --ambient-gradient: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(99, 145, 255, 0.06), transparent 60%),
+                      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(99, 145, 255, 0.03), transparent 60%);
 
-  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.10);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.18);
 
-  --modal-overlay: rgba(0, 0, 0, 0.50);
-  --modal-overlay-strong: rgba(0, 0, 0, 0.60);
+  --modal-overlay: rgba(0, 0, 0, 0.55);
+  --modal-overlay-strong: rgba(0, 0, 0, 0.65);
 }
 
 /* Default alpha values for accent-soft (light mode) */
@@ -255,5 +255,13 @@
   }
   .modal-overlay-strong {
     background-color: var(--modal-overlay-strong);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -13,10 +13,10 @@ export function AgentConfirmDialog() {
         <div className="px-5 pt-5 pb-3">
           <div className="flex items-center gap-3 mb-3">
             <div className="h-10 w-10 rounded-xl bg-warn/10 flex items-center justify-center shrink-0">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M10 2L18 17H2L10 2Z" stroke="#f5a623" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M10 8V12" stroke="#f5a623" strokeWidth="1.6" strokeLinecap="round" />
-                <circle cx="10" cy="14.5" r="0.8" fill="#f5a623" />
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-warn">
+                <path d="M10 2L18 17H2L10 2Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M10 8V12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <circle cx="10" cy="14.5" r="0.8" fill="currentColor" />
               </svg>
             </div>
             <div>

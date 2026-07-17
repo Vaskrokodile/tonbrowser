@@ -12,16 +12,16 @@ export function getMainWindow(): BrowserWindow | null {
 export function createMainWindow(): BrowserWindow {
   // Match the window background to the persisted theme to avoid a flash.
   const settings = getSettings()
-  const isDark = settings.theme === 'dark'
+  const isDark = settings.theme !== 'light'
   mainWindow = new BrowserWindow({
     width: 1440,
     height: 900,
     minWidth: 900,
     minHeight: 600,
-    backgroundColor: isDark ? '#0f1116' : '#f4f6f9',
-    titleBarStyle: 'hiddenInset',
-    frame: process.platform === 'darwin' ? false : true,
-    trafficLightPosition: process.platform === 'darwin' ? { x: 16, y: 18 } : undefined,
+    backgroundColor: isDark ? '#0a0c10' : '#f4f6f9',
+    titleBarStyle: 'hidden',
+    frame: false,
+    trafficLightPosition: process.platform === 'darwin' ? { x: 12, y: 14 } : undefined,
     webPreferences: {
       preload: join(__dirname, '../preload/index.mjs'),
       contextIsolation: true,

@@ -99,4 +99,33 @@ export function registerIpcHandlers(): void {
       return []
     }
   })
+
+  // ---- Window controls (frameless window) ----
+  ipcMain.handle(IPC.WINDOW_MINIMIZE, () => {
+    const win = BrowserWindow.getFocusedWindow() ?? getMainWindow()
+    win?.minimize()
+  })
+  ipcMain.handle(IPC.WINDOW_MAXIMIZE, () => {
+    const win = BrowserWindow.getFocusedWindow() ?? getMainWindow()
+    if (!win) return
+    if (win.isMaximized()) win.unmaximize()
+    else win.maximize()
+  })
+  ipcMain.handle(IPC.WINDOW_CLOSE, () => {
+    const win = BrowserWindow.getFocusedWindow() ?? getMainWindow()
+    win?.close()
+  })
+  ipcMain.handle(IPC.WINDOW_IS_MAXIMIZED, () => {
+    const win = getMainWindow()
+    return win?.isMaximized() ?? false
+  })
+  // Notify renderer when maximize state changes.
+  const win = getMainWindow()
+  if (win) {
+    const sendMaximizeState = () => {
+      win.webContents.send(IPC.WINDOW_ON_MAXIMIZE_CHANGE, win.isMaximized())
+    }
+    win.on('maximize', sendMaximizeState)
+    win.on('unmaximize', sendMaximizeState)
+  }
 }

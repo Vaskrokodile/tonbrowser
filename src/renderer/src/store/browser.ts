@@ -46,10 +46,9 @@ export const useBrowser = create<BrowserStore>((set, get) => ({
     // Load persisted settings.
     const settings = await ton.settings.get()
     if (settings?.sidebarWidth) set({ sidebarWidth: settings.sidebarWidth })
-    // Load theme — check persisted setting, fall back to system preference.
+    // Load theme — check persisted setting, default to dark.
     const persisted = (settings as Record<string, unknown>)?.theme as 'light' | 'dark' | undefined
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const initial = persisted ?? (prefersDark ? 'dark' : 'light')
+    const initial = persisted ?? 'dark'
     get().setTheme(initial)
     // Create the first tab if none exist.
     const tabs = await ton.tab.list()

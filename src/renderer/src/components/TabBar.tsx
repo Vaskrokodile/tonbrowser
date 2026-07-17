@@ -8,17 +8,17 @@ export function TabBar() {
   const newTab = useBrowser((s) => s.newTab)
 
   return (
-    <div className="flex items-center h-10 px-2 gap-1 glass border-b border-surface-300/40 overflow-x-auto">
+    <div className="flex items-center gap-1 flex-1 min-w-0 h-full px-1 overflow-x-auto scrollbar-none">
       {tabs.map((tab) => {
         const isActive = tab.id === activeId
         return (
           <div
             key={tab.id}
             onClick={() => setActive(tab.id)}
-            className={`group flex items-center gap-2 h-8 pl-3 pr-2 rounded-lg cursor-pointer min-w-[150px] max-w-[230px] transition-all duration-150 ${
+            className={`group flex items-center gap-2 h-8 pl-2.5 pr-1.5 rounded-lg cursor-pointer min-w-[140px] max-w-[220px] transition-all duration-150 shrink-0 ${
               isActive
-                ? 'bg-surface-0 text-ink-900 shadow-raised border border-surface-300/70'
-                : 'text-ink-500 hover:bg-surface-0/50 hover:text-ink-700 border border-transparent'
+                ? 'bg-surface-0 text-ink-900 shadow-raised'
+                : 'text-ink-500 hover:bg-surface-0/40 hover:text-ink-700'
             }`}
           >
             {tab.isLoading ? (
@@ -26,7 +26,11 @@ export function TabBar() {
             ) : tab.favicon ? (
               <img src={tab.favicon} alt="" className="h-4 w-4 rounded-sm shrink-0" />
             ) : (
-              <span className="h-4 w-4 rounded-sm bg-surface-300 shrink-0" />
+              <span className="h-4 w-4 rounded-sm bg-surface-300 shrink-0 flex items-center justify-center">
+                <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+                  <circle cx="5" cy="5" r="3.5" stroke="currentColor" strokeWidth="1.2" className="text-ink-400" />
+                </svg>
+              </span>
             )}
             <span className="flex-1 truncate text-xs font-medium">{tab.title || 'New Tab'}</span>
             <button
@@ -50,7 +54,7 @@ export function TabBar() {
       })}
       <button
         onClick={() => newTab('about:blank')}
-        className="btn-ghost h-8 w-8 shrink-0"
+        className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-800 hover:bg-surface-300/50 transition-all shrink-0"
         aria-label="New tab"
         title="New tab (Ctrl+T)"
       >

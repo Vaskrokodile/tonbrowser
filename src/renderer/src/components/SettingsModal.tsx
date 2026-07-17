@@ -24,8 +24,7 @@ export function SettingsModal() {
     window.ton.settings.get().then((s) => setSettings(s as SettingsShape))
   }, [])
 
-  // Escape closes the modal — also handled globally in App.tsx, but this
-  // ensures it works even if focus is inside the modal.
+  // Escape closes the modal.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -78,99 +77,90 @@ export function SettingsModal() {
     setTimeout(() => setSaved(false), 2000)
   }
 
+  const closeBtn = () => close(false)
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center modal-overlay backdrop-blur-sm animate-fade-in"
-      onClick={() => close(false)}
+      onClick={closeBtn}
     >
       <div
-        className="w-[580px] max-w-[90vw] max-h-[82vh] overflow-y-auto glass-panel rounded-2xl animate-slide-up"
+        className="w-[600px] max-w-[92vw] max-h-[84vh] overflow-y-auto glass-panel rounded-2xl animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 h-16 border-b border-surface-300/40">
-          <div className="flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <div className="flex items-center justify-between px-6 h-16 border-b border-surface-300/30">
+          <div className="flex items-center gap-3">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <circle cx="8" cy="8" r="2" stroke="white" strokeWidth="1.5" />
                 <path d="M8 1V3M8 13V15M15 8H13M3 8H1M12.95 3.05L11.54 4.46M4.46 11.54L3.05 12.95M12.95 12.95L11.54 11.54M4.46 4.46L3.05 3.05" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </div>
-            <h2 className="text-sm font-semibold text-ink-900">Settings</h2>
+            <h2 className="text-base font-semibold text-ink-900">Settings</h2>
           </div>
+          {/* Big, obvious close button */}
           <button
-            onClick={() => close(false)}
-            className="h-8 w-8 rounded-lg flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-surface-300/50 transition-all"
+            onClick={closeBtn}
+            className="h-9 w-9 rounded-xl flex items-center justify-center text-ink-500 hover:text-ink-900 hover:bg-surface-300/50 transition-all border border-transparent hover:border-surface-300/60"
             aria-label="Close settings"
             title="Close (Esc)"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </button>
         </div>
 
-        <div className="p-5 space-y-6">
+        <div className="p-6 space-y-7">
           {/* Appearance — theme toggle */}
           <section>
-            <h3 className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold mb-2.5">Appearance</h3>
-            <div className="grid grid-cols-2 gap-2">
-              <button
+            <SectionLabel>Appearance</SectionLabel>
+            <div className="grid grid-cols-2 gap-2.5">
+              <ThemeOption
+                active={theme === 'light'}
                 onClick={() => setTheme('light')}
-                className={`h-11 rounded-xl text-sm font-medium transition-all border flex items-center justify-center gap-2 ${
-                  theme === 'light'
-                    ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_var(--c-accent-ring)]'
-                    : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
-                }`}
-              >
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <circle cx="8" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-                Light
-              </button>
-              <button
+                label="Light"
+                icon={
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.5" />
+                    <path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                }
+              />
+              <ThemeOption
+                active={theme === 'dark'}
                 onClick={() => setTheme('dark')}
-                className={`h-11 rounded-xl text-sm font-medium transition-all border flex items-center justify-center gap-2 ${
-                  theme === 'dark'
-                    ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_var(--c-accent-ring)]'
-                    : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
-                }`}
-              >
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3A5.5 5.5 0 1 0 13 9.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                </svg>
-                Dark
-              </button>
+                label="Dark"
+                icon={
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                    <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3A5.5 5.5 0 1 0 13 9.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                  </svg>
+                }
+              />
             </div>
           </section>
 
           {/* Provider selection */}
           <section>
-            <h3 className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold mb-2.5">AI Provider</h3>
-            <div className="grid grid-cols-3 gap-2">
+            <SectionLabel>AI Provider</SectionLabel>
+            <div className="grid grid-cols-3 gap-2.5">
               {(['ollama', 'openai', 'anthropic'] as ProviderId[]).map((p) => (
-                <button
+                <SelectCard
                   key={p}
+                  active={settings.activeProvider === p}
                   onClick={() => setSettings({ ...settings, activeProvider: p })}
-                  className={`h-11 rounded-xl text-sm font-medium capitalize transition-all border ${
-                    settings.activeProvider === p
-                      ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_var(--c-accent-ring)]'
-                      : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
-                  }`}
                 >
                   {p}
-                </button>
+                </SelectCard>
               ))}
             </div>
           </section>
 
           {/* Provider config */}
           <section>
-            <h3 className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold mb-2.5">
-              {settings.activeProvider} Configuration
-            </h3>
-            <div className="space-y-3">
+            <SectionLabel>{settings.activeProvider} Configuration</SectionLabel>
+            <div className="space-y-3.5">
               <Field label="Base URL">
                 <input
                   className="input-base w-full"
@@ -247,7 +237,7 @@ export function SettingsModal() {
           </section>
 
           {/* Privacy note */}
-          <section className="rounded-xl border border-surface-300/60 bg-surface-200/40 px-4 py-3">
+          <section className="rounded-xl border border-surface-300/40 bg-surface-200/30 px-4 py-3.5">
             <div className="flex items-start gap-2.5">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-ink-500 shrink-0 mt-0.5">
                 <path d="M8 1L13 3V8C13 10.5 10.8 13 8 14C5.2 13 3 10.5 3 8V3L8 1Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
@@ -262,8 +252,8 @@ export function SettingsModal() {
           </section>
         </div>
 
-        {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-5 h-16 border-t border-surface-300/40">
+        {/* Footer with big clear buttons */}
+        <div className="flex items-center justify-end gap-3 px-6 h-16 border-t border-surface-300/30">
           {saved && (
             <span className="text-xs text-success mr-auto flex items-center gap-1.5 animate-fade-in">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -272,11 +262,58 @@ export function SettingsModal() {
               Saved
             </span>
           )}
-          <button onClick={() => close(false)} className="btn-secondary h-9">Cancel</button>
-          <button onClick={save} className="btn-accent h-9">Save</button>
+          <button
+            onClick={closeBtn}
+            className="h-9 px-5 rounded-xl text-sm font-medium bg-surface-0 text-ink-700 border border-surface-300 hover:border-surface-400 hover:text-ink-900 transition-all shadow-button"
+          >
+            Close
+          </button>
+          <button
+            onClick={save}
+            className="h-9 px-5 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-all shadow-button"
+          >
+            Save
+          </button>
         </div>
       </div>
     </div>
+  )
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="text-[10px] uppercase tracking-wider text-ink-400 font-semibold mb-3">{children}</h3>
+  )
+}
+
+function ThemeOption({ active, onClick, label, icon }: { active: boolean; onClick: () => void; label: string; icon: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`h-12 rounded-xl text-sm font-medium transition-all border flex items-center justify-center gap-2.5 ${
+        active
+          ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_rgb(var(--c-accent-ring)/0.15)]'
+          : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
+      }`}
+    >
+      {icon}
+      {label}
+    </button>
+  )
+}
+
+function SelectCard({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`h-11 rounded-xl text-sm font-medium capitalize transition-all border ${
+        active
+          ? 'bg-accent-soft border-accent text-accent shadow-[0_0_0_3px_rgb(var(--c-accent-ring)/0.15)]'
+          : 'bg-surface-0 border-surface-300 text-ink-600 hover:border-surface-400 hover:text-ink-900 shadow-button'
+      }`}
+    >
+      {children}
+    </button>
   )
 }
 

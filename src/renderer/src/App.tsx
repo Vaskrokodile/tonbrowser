@@ -7,8 +7,11 @@ import { AISidebar } from './components/AISidebar'
 import { CommandPalette } from './components/CommandPalette'
 import { SettingsModal } from './components/SettingsModal'
 import { AgentConfirmDialog } from './components/AgentConfirmDialog'
+import { WindowControls } from './components/WindowControls'
+import { ActionButton } from './components/ActionButton'
 
 export default function App() {
+  const isMac = typeof window !== 'undefined' && window.ton?.platform === 'darwin'
   const initBrowser = useBrowser((s) => s.init)
   const initAI = useAI((s) => s.init)
   const sidebarOpen = useBrowser((s) => s.sidebarOpen)
@@ -45,7 +48,6 @@ export default function App() {
         e.preventDefault()
         useBrowser.getState().toggleTheme()
       } else if (e.key === 'Escape') {
-        // Escape closes whatever is on top: palette, then settings.
         const st = useBrowser.getState()
         if (st.paletteOpen) st.openPalette(false)
         else if (st.settingsOpen) st.openSettings(false)
@@ -80,33 +82,55 @@ export default function App() {
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-surface-100">
-      {/* Title-bar drag region — glass, with brand mark + theme toggle. */}
+      {/* Unified top bar: drag region + tabs + actions + window controls */}
       <div
-        className="h-10 flex items-center px-4 select-none glass border-b border-surface-300/40"
+        className="flex items-center h-11 px-2 gap-1 glass border-b border-surface-300/30 select-none shrink-0"
         style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
       >
-        <div className="flex items-center gap-2">
-          <div className="h-5 w-5 rounded-md bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
-              <circle cx="6" cy="6" r="4.5" stroke="white" strokeWidth="1.5" />
-              <circle cx="6" cy="6" r="1.5" fill="white" />
+        {/* macOS traffic lights get space; on Windows/Linux we show custom controls on the right. */}
+        {isMac && <div className="w-[70px] shrink-0" />}
+
+        {/* Brand mark */}
+        <div
+          className="flex items-center gap-2 px-1.5 shrink-0"
+          style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+        >
+          <div className="h-6 w-6 rounded-lg bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center shadow-button">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="5" stroke="white" strokeWidth="1.5" />
+              <circle cx="7" cy="7" r="1.8" fill="white" />
             </svg>
           </div>
-          <span className="text-xs text-ink-600 font-semibold tracking-tight">TonBrowser</span>
         </div>
-        <div className="flex-1" />
-        <ThemeToggle />
+
+        {/* Tabs fill the middle */}
+        <TabBar />
+
+        {/* Right-side actions */}
+        <div
+          className="flex items-center gap-0.5 shrink-0"
+          style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+        >
+          <ThemeToggle />
+          <ActionButton onClick={() => useBrowser.getState().openSettings(true)} title="Settings" ariaLabel="Settings">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="2" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </ActionButton>
+          {!isMac && <WindowControls />}
+        </div>
       </div>
 
-      <TabBar />
+      {/* Toolbar: nav + address bar */}
       <Toolbar />
 
       <div className="flex flex-1 min-h-0">
         <div ref={contentRef} className="flex-1 min-w-0 bg-surface-100 relative">
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="text-center">
-              <div className="h-12 w-12 rounded-2xl glass mx-auto mb-3 flex items-center justify-center">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <div className="h-14 w-14 rounded-2xl glass mx-auto mb-3 flex items-center justify-center">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" className="text-ink-400" />
                   <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="text-ink-400" />
                 </svg>
@@ -131,23 +155,17 @@ function ThemeToggle() {
   const theme = useBrowser((s) => s.theme)
   const toggleTheme = useBrowser((s) => s.toggleTheme)
   return (
-    <button
-      onClick={toggleTheme}
-      className="btn-ghost h-7 w-7"
-      style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
-      aria-label="Toggle theme"
-      title="Toggle theme (Ctrl+Shift+L)"
-    >
+    <ActionButton onClick={toggleTheme} title="Toggle theme (Ctrl+Shift+L)" ariaLabel="Toggle theme">
       {theme === 'light' ? (
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
           <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3A5.5 5.5 0 1 0 13 9.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
       ) : (
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
           <circle cx="8" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.5" />
           <path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       )}
-    </button>
+    </ActionButton>
   )
 }

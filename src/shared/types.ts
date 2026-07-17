@@ -165,5 +165,12 @@ export const IPC = {
   SETTINGS_SET_KEY: 'settings:setKey',
   SETTINGS_GET_KEY: 'settings:getKey',
   SETTINGS_OLLAMA_MODELS: 'settings:ollamaModels',
-  SETTINGS_OLLAMA_PING: 'settings:ollamaPing'
+  SETTINGS_OLLAMA_PING: 'settings:ollamaPing',
+
+  // Window controls
+  WINDOW_MINIMIZE: 'window:minimize',
+  WINDOW_MAXIMIZE: 'window:maximize',
+  WINDOW_CLOSE: 'window:close',
+  WINDOW_IS_MAXIMIZED: 'window:isMaximized',
+  WINDOW_ON_MAXIMIZE_CHANGE: 'window:onMaximizeChange'
 } as const

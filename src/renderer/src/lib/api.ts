@@ -1,5 +1,6 @@
 // Type bridge — exposes the preload API shape to the renderer with full typing.
 export interface TonApi {
+  platform: string
   tab: {
     create: (url?: string) => Promise<string>
     close: (id: string) => Promise<void>
@@ -48,6 +49,13 @@ export interface TonApi {
     getKey: (providerId: string, key: string) => Promise<string | null>
     ollamaPing: () => Promise<boolean>
     ollamaModels: () => Promise<string[]>
+  }
+  window: {
+    minimize: () => Promise<void>
+    maximize: () => Promise<void>
+    close: () => Promise<void>
+    isMaximized: () => Promise<boolean>
+    onMaximizeChange: (cb: (maximized: boolean) => void) => () => void
   }
 }
 

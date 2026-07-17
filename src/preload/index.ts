@@ -3,6 +3,9 @@ import { IPC } from '@shared/types'
 import type { ChatMessage, AgentRun, AgentAction } from '@shared/types'
 
 const api = {
+  // Platform info (for window controls, traffic light spacing, etc.)
+  platform: process.platform,
+
   // Tabs
   tab: {
     create: (url?: string) => ipcRenderer.invoke(IPC.TAB_CREATE, url),
@@ -86,6 +89,19 @@ const api = {
       ipcRenderer.invoke(IPC.SETTINGS_GET_KEY, providerId, key),
     ollamaPing: () => ipcRenderer.invoke(IPC.SETTINGS_OLLAMA_PING),
     ollamaModels: () => ipcRenderer.invoke(IPC.SETTINGS_OLLAMA_MODELS)
+  },
+
+  // Window controls (frameless window)
+  window: {
+    minimize: () => ipcRenderer.invoke(IPC.WINDOW_MINIMIZE),
+    maximize: () => ipcRenderer.invoke(IPC.WINDOW_MAXIMIZE),
+    close: () => ipcRenderer.invoke(IPC.WINDOW_CLOSE),
+    isMaximized: () => ipcRenderer.invoke(IPC.WINDOW_IS_MAXIMIZED),
+    onMaximizeChange: (cb: (maximized: boolean) => void) => {
+      const h = (_e: unknown, maximized: boolean) => cb(maximized)
+      ipcRenderer.on(IPC.WINDOW_ON_MAXIMIZE_CHANGE, h)
+      return () => ipcRenderer.removeListener(IPC.WINDOW_ON_MAXIMIZE_CHANGE, h)
+    }
   }
 }
 
